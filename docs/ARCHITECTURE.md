@@ -1,9 +1,19 @@
 # Arquitectura — LegalCase Mini
 
-> **Estado:** arquitectura **planificada**, no implementada.  
-> No presentar este documento como descripción de un sistema en producción.
+> **Estado:** arquitectura **parcialmente iniciada**.  
+> Implementado: scaffold Next.js App Router + TypeScript estricto (F1-02).  
+> Pendiente: Supabase, Auth, RLS, dominio, despliegue demo.
 
-## Diagrama de flujo previsto
+## Implementado ahora
+
+```text
+src/app/          App Router (layout + página temporal)
+src/              Alias @/*
+TypeScript        strict: true
+ESLint            eslint-config-next
+```
+
+## Diagrama de flujo previsto (objetivo)
 
 ```text
 Browser
