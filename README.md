@@ -93,6 +93,30 @@ Releases solo desde `main` tras validación. Normas: [`docs/GIT_WORKFLOW.md`](do
 | [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md) | Estrategia de pruebas |
 | [`docs/DEPLOYMENT_STRATEGY.md`](docs/DEPLOYMENT_STRATEGY.md) | Local / preview / demo |
 
+## Desarrollo local (Fase 1 — parcial)
+
+Requisitos: Node.js 20+ y npm.
+
+```bash
+git clone https://github.com/AntonioZurano/LegalCaseMini.git
+cd LegalCaseMini
+git checkout development
+npm install
+npm run dev
+```
+
+Scripts:
+
+| Script | Descripción |
+|--------|-------------|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm run start` | Servir build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript estricto (`tsc --noEmit`) |
+
+Pendiente (issues posteriores de Fase 1): Tailwind/shadcn, Prettier, CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
+
 ## Cómo contribuir
 
 1. Leer [`AGENTS.md`](AGENTS.md) y la Definition of Ready / Done.
@@ -103,4 +127,4 @@ Releases solo desde `main` tras validación. Normas: [`docs/GIT_WORKFLOW.md`](do
 
 ## Próximo paso
 
-Tras merge de la PR de planificación: issue **F1-01** (Initialize repository and branch strategy) en una rama nueva desde `development`. La Fase 1 **no** se inicia en la misma tarea que esta planificación.
+Continuar Fase 1: **F1-03** (Tailwind + shadcn/ui) tras merge de F1-02.
