@@ -95,7 +95,7 @@ Releases solo desde `main` tras validación. Normas: [`docs/GIT_WORKFLOW.md`](do
 
 ## Desarrollo local (Fase 1 — parcial)
 
-Requisitos: Node.js 20+ y npm.
+Requisitos: Node.js 22+ y npm.
 
 ```bash
 git clone https://github.com/AntonioZurano/LegalCaseMini.git

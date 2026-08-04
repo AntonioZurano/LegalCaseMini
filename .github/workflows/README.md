@@ -8,6 +8,8 @@
 | ------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------- |
 | [`ci.yml`](ci.yml) | `npm ci` → `npm run validate` (lint + typecheck + format:check) → `npm run build` | PR a `development`/`main`; push a `development` |
 
+Runtime: **Node.js 22** (`actions/setup-node`).
+
 ## Norma de merge
 
 No fusionar una PR si el job **Lint, typecheck and format** falla.
