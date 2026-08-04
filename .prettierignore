@@ -1,0 +1,25 @@
+# dependencies / build
+node_modules
+.next
+out
+build
+coverage
+.vercel
+
+# lockfiles (keep formatting stable via npm)
+package-lock.json
+
+# generated / binary
+*.tsbuildinfo
+next-env.d.ts
+public/**
+*.ico
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+
+# misc
+.gitignore

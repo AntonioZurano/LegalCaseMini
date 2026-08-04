@@ -428,14 +428,14 @@ Los agentes no pueden:
 
 ## Consulta rápida de decisiones
 
-| Tema | Dónde consultarlo |
-|------|-------------------|
-| Plan por fases | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) |
-| Backlog e issues | [`docs/ISSUE_BACKLOG.md`](docs/ISSUE_BACKLOG.md) |
-| Arquitectura | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| Modelo de datos | [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) |
-| Seguridad y RLS | [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md) |
-| Flujo Git | [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) |
-| Pruebas | [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md) |
-| Despliegue | [`docs/DEPLOYMENT_STRATEGY.md`](docs/DEPLOYMENT_STRATEGY.md) |
-| ADR | [`docs/decisions/`](docs/decisions/) |
+| Tema             | Dónde consultarlo                                            |
+| ---------------- | ------------------------------------------------------------ |
+| Plan por fases   | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)               |
+| Backlog e issues | [`docs/ISSUE_BACKLOG.md`](docs/ISSUE_BACKLOG.md)             |
+| Arquitectura     | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)               |
+| Modelo de datos  | [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)                   |
+| Seguridad y RLS  | [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md)           |
+| Flujo Git        | [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)               |
+| Pruebas          | [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md)             |
+| Despliegue       | [`docs/DEPLOYMENT_STRATEGY.md`](docs/DEPLOYMENT_STRATEGY.md) |
+| ADR              | [`docs/decisions/`](docs/decisions/)                         |

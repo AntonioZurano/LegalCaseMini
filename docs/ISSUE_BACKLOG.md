@@ -2645,15 +2645,15 @@ gh issue create --title "F1-01 — Initialize repository and branch strategy" \
 
 ### Conteos
 
-| Fase | Issues |
-|------|--------|
-| 1 | 8 |
-| 2 | 6 |
-| 3 | 7 |
-| 4 | 10 |
-| 5 | 7 |
-| 6 | 9 |
-| 7 | 10 |
+| Fase      | Issues |
+| --------- | ------ |
+| 1         | 8      |
+| 2         | 6      |
+| 3         | 7      |
+| 4         | 10     |
+| 5         | 7      |
+| 6         | 9      |
+| 7         | 10     |
 | **Total** | **57** |
 
 Más 1 issue de planificación (esta entrega).

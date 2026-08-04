@@ -12,31 +12,31 @@
 
 ## Pilares
 
-| Pilar | Enfoque previsto |
-|-------|------------------|
-| Aislamiento por organización | Cada fila tenant lleva `organization_id`; RLS filtra |
-| Auth | Supabase Auth; **sin registro público** (invite-only / seed) |
-| RLS | Habilitado en todas las tablas expuestas multiempresa |
-| Roles | `admin`, `lawyer`, `assistant` en `organization_members` |
-| Validación | Zod / validación server-side además de UI |
-| Secretos | `.env` local no versionado; `.env.example` sin valores secretos |
-| Claves | `anon` en cliente; `service_role` nunca en browser |
-| Rutas protegidas | Middleware / server checks de sesión |
-| Datos ficticios | Seeds y demos |
-| Pruebas negativas | Cross-org denial obligatorio (Fase 3 gate) |
+| Pilar                        | Enfoque previsto                                                |
+| ---------------------------- | --------------------------------------------------------------- |
+| Aislamiento por organización | Cada fila tenant lleva `organization_id`; RLS filtra            |
+| Auth                         | Supabase Auth; **sin registro público** (invite-only / seed)    |
+| RLS                          | Habilitado en todas las tablas expuestas multiempresa           |
+| Roles                        | `admin`, `lawyer`, `assistant` en `organization_members`        |
+| Validación                   | Zod / validación server-side además de UI                       |
+| Secretos                     | `.env` local no versionado; `.env.example` sin valores secretos |
+| Claves                       | `anon` en cliente; `service_role` nunca en browser              |
+| Rutas protegidas             | Middleware / server checks de sesión                            |
+| Datos ficticios              | Seeds y demos                                                   |
+| Pruebas negativas            | Cross-org denial obligatorio (Fase 3 gate)                      |
 
 ## Matriz de permisos inicial
 
-| Acción | Admin | Lawyer | Assistant |
-|--------|------:|-------:|----------:|
-| Consultar clientes | Sí | Sí | Sí |
-| Crear clientes | Sí | Sí | **Pendiente** |
-| Editar clientes | Sí | Sí | **Pendiente** |
-| Crear expedientes | Sí | Sí | No |
-| Editar expedientes | Sí | Sí | Limitado (**detalle pendiente**) |
-| Gestionar usuarios | Sí | No | No |
-| Consultar actuaciones | Sí | Sí | Sí |
-| Crear actuaciones | Sí | Sí | Sí |
+| Acción                | Admin | Lawyer |                        Assistant |
+| --------------------- | ----: | -----: | -------------------------------: |
+| Consultar clientes    |    Sí |     Sí |                               Sí |
+| Crear clientes        |    Sí |     Sí |                    **Pendiente** |
+| Editar clientes       |    Sí |     Sí |                    **Pendiente** |
+| Crear expedientes     |    Sí |     Sí |                               No |
+| Editar expedientes    |    Sí |     Sí | Limitado (**detalle pendiente**) |
+| Gestionar usuarios    |    Sí |     No |                               No |
+| Consultar actuaciones |    Sí |     Sí |                               Sí |
+| Crear actuaciones     |    Sí |     Sí |                               Sí |
 
 Los permisos **Pendiente** se cerrarán en la issue `F3-01` con decisión explícita y ADR si aplica. No inventar en silencio.
 
