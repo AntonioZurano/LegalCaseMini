@@ -115,7 +115,15 @@ Scripts:
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript estricto (`tsc --noEmit`) |
 
-Pendiente (issues posteriores de Fase 1): Tailwind/shadcn, Prettier, CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
+UI: Tailwind CSS v4 + shadcn/ui (componente de prueba: `Button`).
+
+Añadir componentes shadcn:
+
+```bash
+npx shadcn@latest add <component>
+```
+
+Pendiente (issues posteriores de Fase 1): Prettier, CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
 
 ## Cómo contribuir
 

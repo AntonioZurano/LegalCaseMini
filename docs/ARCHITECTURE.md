@@ -7,10 +7,13 @@
 ## Implementado ahora
 
 ```text
-src/app/          App Router (layout + página temporal)
-src/              Alias @/*
-TypeScript        strict: true
-ESLint            eslint-config-next
+src/app/              App Router (layout + página temporal)
+src/components/ui/    shadcn/ui (Button de prueba)
+src/lib/utils.ts      utilidades cn()
+TypeScript            strict: true
+ESLint                eslint-config-next
+Tailwind CSS v4       PostCSS + globals.css
+shadcn/ui             components.json (style base-nova)
 ```
 
 ## Diagrama de flujo previsto (objetivo)
