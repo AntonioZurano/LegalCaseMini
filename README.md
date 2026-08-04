@@ -130,7 +130,7 @@ Formato: Prettier (`prettier.config.mjs`) + `eslint-config-prettier` para evitar
 
 CI: GitHub Actions [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta `validate` + `build` en PRs. **No mergear si CI falla.**
 
-Pendiente (issues posteriores de Fase 1): shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
+Pendiente (cierre Fase 1): setup documentado completo (F1-08). Supabase aún no está configurado.
 
 ## Cómo contribuir
 

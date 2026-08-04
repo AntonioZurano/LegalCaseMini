@@ -7,13 +7,15 @@
 ## Implementado ahora
 
 ```text
-src/app/              App Router (layout + página temporal)
-src/components/ui/    shadcn/ui (Button de prueba)
-src/lib/utils.ts      utilidades cn()
-TypeScript            strict: true
-ESLint                eslint-config-next
-Tailwind CSS v4       PostCSS + globals.css
-shadcn/ui             components.json (style base-nova)
+src/app/                 App Router + shell accesible (header/main/footer)
+src/components/layout/   App shell (F1-07)
+src/components/ui/       shadcn/ui (Button)
+src/lib/utils.ts         utilidades cn()
+TypeScript               strict: true
+ESLint + Prettier        validate script
+Tailwind CSS v4          PostCSS + globals.css
+shadcn/ui                components.json (style base-nova)
+CI                       GitHub Actions (Node 22)
 ```
 
 ## Diagrama de flujo previsto (objetivo)
