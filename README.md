@@ -2,8 +2,8 @@
 
 Aplicación web **pública de demostración** para la gestión básica de clientes, expedientes, actuaciones y vencimientos de un pequeño despacho de abogados.
 
-> **Estado actual: planificación.**  
-> Este repositorio documenta la arquitectura, las fases de entrega, el flujo Git y las normas para agentes y colaboradores. **Aún no hay aplicación ejecutable ni funcionalidades de negocio implementadas.**
+> **Estado actual: Fase 1 — Foundation (en curso).**  
+> La planificación está en `development`. **Aún no hay aplicación ejecutable ni funcionalidades de negocio implementadas.** El trabajo de producto parte siempre de `development` mediante issue → rama → PR.
 
 ## Objetivo
 
