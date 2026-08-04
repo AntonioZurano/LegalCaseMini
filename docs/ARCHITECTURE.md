@@ -50,16 +50,16 @@ flowchart TB
 
 ## Capas (previstas)
 
-| Capa | Responsabilidad | Notas |
-|------|-----------------|-------|
+| Capa                 | Responsabilidad                                   | Notas                                   |
+| -------------------- | ------------------------------------------------- | --------------------------------------- |
 | Componentes servidor | Render, acceso datos privilegiado acotado, sesión | Preferir Server Components donde aporte |
-| Componentes cliente | Interactividad, formularios, UI state | Sin `service_role` |
-| Autenticación | Identidad vía Supabase Auth | Invite-only (sin registro público) |
-| Autorización | Roles en membership + RLS | No solo UI |
-| Acceso a datos | Clientes Supabase server/browser | Separar claramente |
-| Validación | Zod (+ RHF en forms) | Cliente y servidor |
-| Base de datos | PostgreSQL gestionado por Supabase | Migraciones versionadas |
-| Despliegue | Vercel + Supabase demo | Ver DEPLOYMENT_STRATEGY |
+| Componentes cliente  | Interactividad, formularios, UI state             | Sin `service_role`                      |
+| Autenticación        | Identidad vía Supabase Auth                       | Invite-only (sin registro público)      |
+| Autorización         | Roles en membership + RLS                         | No solo UI                              |
+| Acceso a datos       | Clientes Supabase server/browser                  | Separar claramente                      |
+| Validación           | Zod (+ RHF en forms)                              | Cliente y servidor                      |
+| Base de datos        | PostgreSQL gestionado por Supabase                | Migraciones versionadas                 |
+| Despliegue           | Vercel + Supabase demo                            | Ver DEPLOYMENT_STRATEGY                 |
 
 ## Separación client/server
 

@@ -84,9 +84,9 @@ Conventional Commits: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, 
 
 Ramas remotas confirmadas:
 
-| Rama | Rol |
-|------|-----|
-| `main` | Estable / releases |
+| Rama          | Rol                                   |
+| ------------- | ------------------------------------- |
+| `main`        | Estable / releases                    |
 | `development` | Integración (base de todo el trabajo) |
 
 Norma operativa:
@@ -99,9 +99,9 @@ Norma operativa:
 
 Objetivo: impedir pushes directos y forzar PR.
 
-| Rama | Regla recomendada |
-|------|-------------------|
-| `main` | Require a pull request before merging; no force push; no deletion |
+| Rama          | Regla recomendada                                                 |
+| ------------- | ----------------------------------------------------------------- |
+| `main`        | Require a pull request before merging; no force push; no deletion |
 | `development` | Require a pull request before merging; no force push; no deletion |
 
 Notas:

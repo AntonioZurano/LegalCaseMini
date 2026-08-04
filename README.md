@@ -41,15 +41,15 @@ El detalle y las decisiones están en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE
 
 ## Fases de entrega
 
-| Fase | Nombre | Objetivo breve |
-|------|--------|----------------|
-| 1 | Base técnica y repositorio | Next.js, tooling, CI, shell |
-| 2 | Supabase, PostgreSQL y Auth | Esquema base, login, rutas protegidas |
-| 3 | Seguridad y RLS | Aislamiento multiempresa demonstrable |
-| 4 | Dominio de negocio | Clientes, expedientes, actuaciones, vencimientos |
-| 5 | UX y accesibilidad | Dashboard, estados, a11y |
-| 6 | Calidad y pruebas | Vitest, RLS tests, Playwright E2E |
-| 7 | Presentación y release | Vercel demo, docs finales, `1.0.0` |
+| Fase | Nombre                      | Objetivo breve                                   |
+| ---- | --------------------------- | ------------------------------------------------ |
+| 1    | Base técnica y repositorio  | Next.js, tooling, CI, shell                      |
+| 2    | Supabase, PostgreSQL y Auth | Esquema base, login, rutas protegidas            |
+| 3    | Seguridad y RLS             | Aislamiento multiempresa demonstrable            |
+| 4    | Dominio de negocio          | Clientes, expedientes, actuaciones, vencimientos |
+| 5    | UX y accesibilidad          | Dashboard, estados, a11y                         |
+| 6    | Calidad y pruebas           | Vitest, RLS tests, Playwright E2E                |
+| 7    | Presentación y release      | Vercel demo, docs finales, `1.0.0`               |
 
 Plan completo: [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).  
 Roadmap de versiones (propuesto, sin tags aún): [`docs/ROADMAP.md`](docs/ROADMAP.md).
@@ -84,14 +84,14 @@ Releases solo desde `main` tras validación. Normas: [`docs/GIT_WORKFLOW.md`](do
 
 ## Documentación
 
-| Documento | Contenido |
-|-----------|-----------|
-| [`AGENTS.md`](AGENTS.md) | Normas obligatorias para agentes y colaboradores |
-| [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | Plan en siete fases |
-| [`docs/ISSUE_BACKLOG.md`](docs/ISSUE_BACKLOG.md) | Backlog inicial |
-| [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) | Modelo conceptual |
-| [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md) | Estrategia de pruebas |
-| [`docs/DEPLOYMENT_STRATEGY.md`](docs/DEPLOYMENT_STRATEGY.md) | Local / preview / demo |
+| Documento                                                    | Contenido                                        |
+| ------------------------------------------------------------ | ------------------------------------------------ |
+| [`AGENTS.md`](AGENTS.md)                                     | Normas obligatorias para agentes y colaboradores |
+| [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)               | Plan en siete fases                              |
+| [`docs/ISSUE_BACKLOG.md`](docs/ISSUE_BACKLOG.md)             | Backlog inicial                                  |
+| [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md)                   | Modelo conceptual                                |
+| [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md)             | Estrategia de pruebas                            |
+| [`docs/DEPLOYMENT_STRATEGY.md`](docs/DEPLOYMENT_STRATEGY.md) | Local / preview / demo                           |
 
 ## Desarrollo local (Fase 1 — parcial)
 
@@ -107,13 +107,16 @@ npm run dev
 
 Scripts:
 
-| Script | Descripción |
-|--------|-------------|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build de producción |
-| `npm run start` | Servir build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript estricto (`tsc --noEmit`) |
+| Script                 | Descripción                          |
+| ---------------------- | ------------------------------------ |
+| `npm run dev`          | Servidor de desarrollo               |
+| `npm run build`        | Build de producción                  |
+| `npm run start`        | Servir build                         |
+| `npm run lint`         | ESLint                               |
+| `npm run typecheck`    | TypeScript estricto (`tsc --noEmit`) |
+| `npm run format`       | Formatear con Prettier               |
+| `npm run format:check` | Comprobar formato sin escribir       |
+| `npm run validate`     | lint + typecheck + format:check      |
 
 UI: Tailwind CSS v4 + shadcn/ui (componente de prueba: `Button`).
 
@@ -123,7 +126,9 @@ Añadir componentes shadcn:
 npx shadcn@latest add <component>
 ```
 
-Pendiente (issues posteriores de Fase 1): Prettier, CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
+Formato: Prettier (`prettier.config.mjs`) + `eslint-config-prettier` para evitar conflictos con ESLint.
+
+Pendiente (issues posteriores de Fase 1): CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
 
 ## Cómo contribuir
 

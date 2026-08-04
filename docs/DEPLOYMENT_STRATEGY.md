@@ -4,10 +4,10 @@
 
 ## Entornos
 
-| Entorno | Propósito | Notas |
-|---------|-----------|-------|
-| Local | Desarrollo | Next.js + Supabase local |
-| Preview | Revisión de PR | Vercel preview (cuando se configure) |
+| Entorno         | Propósito         | Notas                                   |
+| --------------- | ----------------- | --------------------------------------- |
+| Local           | Desarrollo        | Next.js + Supabase local                |
+| Preview         | Revisión de PR    | Vercel preview (cuando se configure)    |
 | Production demo | Evidencia pública | Vercel + Supabase demo; datos ficticios |
 
 ## Flujo previsto
