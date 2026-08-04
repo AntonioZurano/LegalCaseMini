@@ -1,0 +1,101 @@
+name: Feature
+description: Nueva funcionalidad o mejora acotada
+title: "feat: "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa todos los campos. Una issue = un objetivo. Creación de issues por fase requiere OK humano.
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: Qué se quiere lograr
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Fuera de alcance
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencias
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riesgos
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Impacto en seguridad / RLS
+      description: Indica si afecta Auth, RLS, secretos o multiempresa
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: Lista verificable (usa checkboxes en el texto)
+      placeholder: |
+        - [ ] Criterio 1
+        - [ ] Criterio 2
+    validations:
+      required: true
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Objetivo, alcance, fuera de alcance y dependencias están completos
+          required: true
+        - label: Impacto en seguridad/RLS y documentación está indicado
+          required: true
+        - label: Pruebas previstas están definidas
+          required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Pruebas previstas
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Impacto en documentación
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Fase
+      options:
+        - phase-1
+        - phase-2
+        - phase-3
+        - phase-4
+        - phase-5
+        - phase-6
+        - phase-7
+        - none
+    validations:
+      required: true

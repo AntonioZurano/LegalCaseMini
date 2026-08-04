@@ -1,0 +1,53 @@
+name: Bug
+description: Defecto reproducible
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento actual
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia
+      description: Logs, capturas (sin secretos ni datos reales)
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacidad
+      options:
+        - label: La evidencia no incluye secretos ni datos reales
+          required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: ¿Afecta seguridad o RLS?
+    validations:
+      required: true
+  - type: textarea
+    id: regression_test
+    attributes:
+      label: Prueba de regresión prevista
+    validations:
+      required: true

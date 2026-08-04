@@ -1,0 +1,60 @@
+name: Security
+description: Hallazgo o mejora de seguridad / RLS / secretos
+title: "security: "
+labels: ["security"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidad estimada
+      options:
+        - critical
+        - high
+        - medium
+        - low
+        - info
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Superficie afectada
+      description: Auth, RLS, keys, rutas, dependencias, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproducción / evidencia
+      description: Sin exponer secretos reales ni datos personales
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Mitigación propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Pruebas negativas previstas
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Restricciones
+      options:
+        - label: No desactivar RLS como “solución”
+          required: true
+        - label: No usar service_role en cliente
+          required: true
+        - label: No incluir secretos en la issue
+          required: true
