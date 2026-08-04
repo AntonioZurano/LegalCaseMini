@@ -44,7 +44,8 @@ tag
 ## Fase 1 (preparación)
 
 - Crear proyecto Vercel vinculado al repo **sin** tratarlo como demo final hasta Fase 7.
-- Workflows CI en `.github/workflows/` (lint/typecheck).
+- **CI implementado:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) ejecuta `validate` + `build` en PRs a `development`/`main` y en push a `development`.
+- No mergear si CI falla. Detalle: [`.github/workflows/README.md`](../.github/workflows/README.md).
 
 ## Fase 7
 

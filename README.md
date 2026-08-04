@@ -128,7 +128,9 @@ npx shadcn@latest add <component>
 
 Formato: Prettier (`prettier.config.mjs`) + `eslint-config-prettier` para evitar conflictos con ESLint.
 
-Pendiente (issues posteriores de Fase 1): CI, shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
+CI: GitHub Actions [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta `validate` + `build` en PRs. **No mergear si CI falla.**
+
+Pendiente (issues posteriores de Fase 1): shell UI definitivo, setup documentado completo. Supabase aún no está configurado.
 
 ## Cómo contribuir
 
