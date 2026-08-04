@@ -1,0 +1,33 @@
+name: Documentation
+description: Cambio o alta de documentación / ADR
+title: "docs: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: pages
+    attributes:
+      label: Documentos afectados
+      description: Rutas en docs/ o AGENTS.md
+    validations:
+      required: true
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honestidad documental
+      options:
+        - label: No presenta funcionalidades planificadas como implementadas
+          required: true
+        - label: Separa implementado / limitaciones / roadmap
+          required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+    validations:
+      required: true
