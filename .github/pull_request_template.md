@@ -17,10 +17,16 @@ Closes #[NÚMERO]
 
 - [ ] No introduce secretos
 - [ ] No expone `service_role` en cliente
-- [ ] RLS revisado si toca datos multiempresa
-- [ ] Impacto de Auth/autorización documentado
+- [ ] RLS revisado si toca datos multiempresa (o N/A)
+- [ ] Impacto de Auth/autorización documentado (o N/A)
+- [ ] Solo datos ficticios (sin DNI, teléfonos, expedientes ni credenciales reales)
 
 ## Pruebas ejecutadas
+
+- [ ] `npm run lint` (o N/A justificado)
+- [ ] `npm run typecheck` (o N/A justificado)
+- [ ] `npm run format:check` (o N/A justificado)
+- [ ] `npm run validate` / build / tests (indicar cuáles)
 
 ## Evidencias visuales
 
@@ -29,10 +35,8 @@ Closes #[NÚMERO]
 ## Checklist
 
 - [ ] Alcance limitado a la issue
-- [ ] Lint OK
-- [ ] TypeScript OK
-- [ ] Pruebas OK (o N/A justificado)
+- [ ] Criterios de aceptación de la issue cumplidos
 - [ ] Documentación actualizada si cambió diseño/comportamiento
 - [ ] Diff revisado
-- [ ] Sin datos reales
 - [ ] Rama eliminable tras merge
+- [ ] Sin merge automático si falla lint/types/tests o hay secretos en el diff

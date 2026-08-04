@@ -51,12 +51,26 @@ body:
       description: Indica si afecta Auth, RLS, secretos o multiempresa
     validations:
       required: true
-  - type: checkboxes
+  - type: textarea
     id: acceptance
     attributes:
       label: Criterios de aceptación
+      description: Lista verificable (usa checkboxes en el texto)
+      placeholder: |
+        - [ ] Criterio 1
+        - [ ] Criterio 2
+    validations:
+      required: true
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready
       options:
-        - label: Criterios listados y verificables (editar cuerpo con checklist detallada)
+        - label: Objetivo, alcance, fuera de alcance y dependencias están completos
+          required: true
+        - label: Impacto en seguridad/RLS y documentación está indicado
+          required: true
+        - label: Pruebas previstas están definidas
           required: true
   - type: textarea
     id: tests
