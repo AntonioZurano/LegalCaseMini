@@ -43,9 +43,12 @@ tag
 
 ## Fase 1 (preparación)
 
-- Crear proyecto Vercel vinculado al repo **sin** tratarlo como demo final hasta Fase 7.
-- **CI implementado:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) ejecuta `validate` + `build` en PRs a `development`/`main` y en push a `development`.
+- **Completada en `development`** (tooling, shell, CI, docs locales).
+- CI: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) ejecuta `validate` + `build` (Node 22).
 - No mergear si CI falla. Detalle: [`.github/workflows/README.md`](../.github/workflows/README.md).
+- Setup local: [`LOCAL_DEVELOPMENT.md`](LOCAL_DEVELOPMENT.md).
+- Proyecto Vercel / demo definitiva: Fase 7.
+- PR `development` → `main` para `v0.1.0`: solo bajo orden humana tras validación.
 
 ## Fase 7
 

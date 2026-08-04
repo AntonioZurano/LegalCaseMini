@@ -1,6 +1,7 @@
 # Plan de proyecto — LegalCase Mini
 
 > **Estado del documento:** planificación vigente.  
+> **Fase 1:** completada en `development` (pendiente release a `main` bajo orden humana).  
 > **Implementación de negocio:** no iniciada.  
 > Norma de agentes: [`../AGENTS.md`](../AGENTS.md).
 
@@ -34,7 +35,10 @@ flowchart LR
 
 ## Fase 1 — Base técnica y repositorio
 
-### Objetivo
+### Estado
+
+**Completada en `development`** (issues F1-01 … F1-08).  
+Release / tag `v0.1.0` en `main`: **no creado** hasta orden y validación humana.
 
 Crear una base moderna, reproducible y preparada para trabajo colaborativo público.
 
