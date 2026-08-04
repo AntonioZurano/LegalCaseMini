@@ -80,6 +80,44 @@ Conventional Commits: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, 
 - Agentes narran pasos (rama, commits, PR) para entorno controlado.
 - Decisiones técnicas consultables en [`decisions/`](decisions/).
 
+## Estado verificado del repositorio (F1-01)
+
+Ramas remotas confirmadas:
+
+| Rama | Rol |
+|------|-----|
+| `main` | Estable / releases |
+| `development` | Integración (base de todo el trabajo) |
+
+Norma operativa:
+
+- No hay commits de producto directamente en `main` ni en `development`.
+- Toda issue de trabajo abre una rama desde `development` y una PR hacia `development`.
+- Solo PRs de release van a `main`.
+
+## Protecciones de rama recomendadas
+
+Objetivo: impedir pushes directos y forzar PR.
+
+| Rama | Regla recomendada |
+|------|-------------------|
+| `main` | Require a pull request before merging; no force push; no deletion |
+| `development` | Require a pull request before merging; no force push; no deletion |
+
+Notas:
+
+- Con CI (F1-06) se añadirán required status checks (`lint` / `typecheck`).
+- Si la cuenta o el plan no permiten cierta API de protection, las normas de este documento y de [`AGENTS.md`](../AGENTS.md) siguen siendo **obligatorias** por proceso.
+- El estado aplicado en GitHub debe anotarse aquí cuando se configure o cambie.
+
+### Estado de aplicación (actualizar en la misma PR)
+
+- [x] Protección aplicada en `main` vía GitHub
+- [x] Protección aplicada en `development` vía GitHub
+- [ ] Si no aplica: motivo documentado abajo
+
+**Aplicado (F1-01):** Repository Ruleset [`Protect main and development`](https://github.com/AntonioZurano/LegalCaseMini/rules/20391958) — exige pull request; bloquea force-push y borrado de `main` y `development`. Required status checks de CI se añadirán en F1-06.
+
 ## ADR relacionado
 
 [`decisions/0004-use-development-as-integration-branch.md`](decisions/0004-use-development-as-integration-branch.md)
