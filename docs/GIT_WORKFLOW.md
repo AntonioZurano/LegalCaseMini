@@ -122,7 +122,8 @@ Objetivo: impedir pushes directos y forzar PR.
 
 Notas:
 
-- Con CI (F1-06) se añadirán required status checks (`lint` / `typecheck`).
+- CI (F1-06): job `Lint, typecheck and format` en [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+- Required status checks del ruleset: añadir tras la primera ejecución exitosa del workflow (nombre del job arriba).
 - Si la cuenta o el plan no permiten cierta API de protection, las normas de este documento y de [`AGENTS.md`](../AGENTS.md) siguen siendo **obligatorias** por proceso.
 - El estado aplicado en GitHub debe anotarse aquí cuando se configure o cambie.
 
@@ -132,7 +133,9 @@ Notas:
 - [x] Protección aplicada en `development` vía GitHub
 - [ ] Si no aplica: motivo documentado abajo
 
-**Aplicado (F1-01):** Repository Ruleset [`Protect main and development`](https://github.com/AntonioZurano/LegalCaseMini/rules/20391958) — exige pull request; bloquea force-push y borrado de `main` y `development`. Required status checks de CI se añadirán en F1-06.
+**Aplicado (F1-01):** Repository Ruleset [`Protect main and development`](https://github.com/AntonioZurano/LegalCaseMini/rules/20391958) — exige pull request; bloquea force-push y borrado de `main` y `development`.
+
+**CI (F1-06):** workflow activo; required status checks en el ruleset pendientes de la primera ejecución verde (anotar aquí cuando se configuren).
 
 ## ADR relacionado
 
