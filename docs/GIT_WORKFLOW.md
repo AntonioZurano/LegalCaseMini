@@ -66,8 +66,24 @@ Cada rama: una issue; desde `development`; alcance limitado; sin secretos; elimi
 - Trabajo → `development` (**squash merge**).
 - Release → `main` (merge controlado con trazabilidad).
 - Públicas, pequeñas, una issue, con pruebas y capturas si hay UI.
+- Usar la plantilla [`.github/pull_request_template.md`](../.github/pull_request_template.md).
 
 No merge automático si fallan tests/lint/types, hay conflictos, faltan migraciones, RLS sin verificar, secretos en diff, docs desactualizadas o AC incumplidos.
+
+## Issues
+
+Plantillas en [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/):
+
+| Plantilla           | Uso                        |
+| ------------------- | -------------------------- |
+| `feature.yml`       | Funcionalidad (campos DoR) |
+| `bug.yml`           | Defecto + regresión        |
+| `security.yml`      | Seguridad / RLS / secretos |
+| `documentation.yml` | Docs / ADR                 |
+
+`config.yml` desactiva issues en blanco y enlaza a plan/`AGENTS.md`.
+
+Cada issue debe cumplir Definition of Ready (`AGENTS.md`) antes de empezar trabajo.
 
 ## Commits
 

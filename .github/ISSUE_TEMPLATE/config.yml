@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project documentation
+    url: https://github.com/AntonioZurano/LegalCaseMini/blob/development/docs/PROJECT_PLAN.md
+    about: Plan, backlog and architecture before opening an issue.
+  - name: Agent guidelines (AGENTS.md)
+    url: https://github.com/AntonioZurano/LegalCaseMini/blob/development/AGENTS.md
+    about: Mandatory rules for contributors and AI agents.

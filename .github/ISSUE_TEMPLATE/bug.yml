@@ -32,6 +32,13 @@ body:
     attributes:
       label: Evidencia
       description: Logs, capturas (sin secretos ni datos reales)
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacidad
+      options:
+        - label: La evidencia no incluye secretos ni datos reales
+          required: true
   - type: textarea
     id: security
     attributes:
