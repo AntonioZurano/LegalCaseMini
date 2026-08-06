@@ -1,0 +1,2 @@
+-- LegalCase Mini — local development seed (F2-05).
+-- Fictional data only. Business seed scripts will be added in a later issue.
