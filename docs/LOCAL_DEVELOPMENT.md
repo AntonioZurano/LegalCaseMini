@@ -52,15 +52,18 @@ Con Docker en marcha:
 
 ```bash
 npm run supabase:start    # primera vez descarga imágenes; puede tardar varios minutos
-npm run supabase:status   # copia API URL y anon key a .env.local
+npm run supabase:status   # vista legible
+npx supabase status -o env  # API_URL + ANON_KEY (JWT) para .env.local
 ```
 
 Variables típicas en `.env.local` (valores por defecto del CLI local):
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key de supabase status>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY de `npx supabase status -o env`>
 ```
+
+La tabla bonita del CLI puede mostrar **Publishable** / **Secret**; Next.js necesita el JWT **`ANON_KEY`**.
 
 Parar el stack local:
 
@@ -100,7 +103,7 @@ CI en GitHub ejecuta lo mismo (más `build`) en PRs a `development` / `main`.
 Plantilla: [`.env.example`](../.env.example).
 
 En **Fase 1** no hay variables obligatorias para arrancar la app Next.js.  
-**Fase 2+** usa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (solo claves públicas en cliente; nunca `service_role` en el browser). Obtén los valores con `npm run supabase:status` tras `supabase:start`.
+**Fase 2+** usa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (solo claves públicas en cliente; nunca `service_role` en el browser). Obtén los valores con `npx supabase status -o env` tras `supabase:start`.
 
 Reglas:
 
@@ -185,7 +188,7 @@ Trabaja dentro del filesystem Linux (`~/...`), no desde `/mnt/c/...` si puedes e
 
 ### `supabase status` sin anon key
 
-Arranca el stack con `npm run supabase:start` y espera a que todos los servicios estén healthy.
+Usa `npx supabase status -o env` y copia `ANON_KEY` (no confundir con Publishable/Secret de la tabla). Si no hay claves, arranca con `npm run supabase:start` y espera a que los servicios estén healthy.
 
 ## Relacionado
 
