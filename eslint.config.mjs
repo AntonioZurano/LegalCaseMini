@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local Supabase CLI runtime artifacts (not source):
+    "supabase/.temp/**",
   ]),
 ]);
 
