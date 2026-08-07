@@ -1,15 +1,18 @@
 # Desarrollo local — LegalCase Mini
 
-Guía para clonar, instalar y arrancar el proyecto en local tras **Fase 1 — Foundation**.
+Guía para clonar, instalar y arrancar el proyecto en local.  
+**Fase 1 — Foundation** completada; **Fase 2** añade Supabase local (desde F2-01).
 
 ## Requisitos
 
-| Herramienta | Versión                                    |
-| ----------- | ------------------------------------------ |
-| Node.js     | **22+** (`engines.node` en `package.json`) |
-| npm         | el incluido con Node 22                    |
-| Git         | 2.x                                        |
-| Sistema     | Linux / macOS / WSL2                       |
+| Herramienta    | Versión / notas                            |
+| -------------- | ------------------------------------------ |
+| Node.js        | **22+** (`engines.node` en `package.json`) |
+| npm            | el incluido con Node 22                    |
+| Git            | 2.x                                        |
+| Docker Desktop | para `supabase start` (Fase 2+)            |
+| Supabase CLI   | vía `npm install` (devDependency)          |
+| Sistema        | Linux / macOS / WSL2                       |
 
 Comprobar:
 
@@ -17,9 +20,18 @@ Comprobar:
 node -v   # debe ser v22.x o superior
 npm -v
 git -v
+docker -v # requerido para Supabase local
 ```
 
 Si tienes Node 20 u otra versión inferior, usa un version manager (`nvm`, `fnm`, `asdf`) e instala Node 22.
+
+### WSL2 + Docker
+
+Para Supabase local en WSL2:
+
+1. Instala [Docker Desktop](https://docs.docker.com/desktop/) en Windows.
+2. Activa **Settings → Resources → WSL integration** para tu distro.
+3. Comprueba `docker ps` dentro de WSL antes de `npm run supabase:start`.
 
 ## Clonar y arrancar
 
@@ -28,24 +40,54 @@ git clone https://github.com/AntonioZurano/LegalCaseMini.git
 cd LegalCaseMini
 git checkout development
 npm install
-cp .env.example .env.local   # opcional en Fase 1; no hay vars obligatorias aún
+cp .env.example .env.local
 npm run dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000). Debes ver el shell con avisos de demo y datos ficticios.
 
+### Supabase local (Fase 2+)
+
+Con Docker en marcha:
+
+```bash
+npm run supabase:start    # primera vez descarga imágenes; puede tardar varios minutos
+npm run supabase:status   # vista legible
+npx supabase status -o env  # API_URL + ANON_KEY (JWT) para .env.local
+```
+
+Variables típicas en `.env.local` (valores por defecto del CLI local):
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY de `npx supabase status -o env`>
+```
+
+La tabla bonita del CLI puede mostrar **Publishable** / **Secret**; Next.js necesita el JWT **`ANON_KEY`**.
+
+Parar el stack local:
+
+```bash
+npm run supabase:stop
+```
+
+La configuración versionada está en [`supabase/config.toml`](../supabase/config.toml). Migraciones en `supabase/migrations/` (esquema de negocio en issues posteriores).
+
 ## Scripts
 
-| Script                 | Descripción                      |
-| ---------------------- | -------------------------------- |
-| `npm run dev`          | Servidor de desarrollo Next.js   |
-| `npm run build`        | Build de producción              |
-| `npm run start`        | Servir el build (`build` previo) |
-| `npm run lint`         | ESLint                           |
-| `npm run typecheck`    | TypeScript estricto              |
-| `npm run format`       | Prettier (escribe)               |
-| `npm run format:check` | Prettier (solo comprueba)        |
-| `npm run validate`     | lint + typecheck + format:check  |
+| Script                    | Descripción                           |
+| ------------------------- | ------------------------------------- |
+| `npm run dev`             | Servidor de desarrollo Next.js        |
+| `npm run build`           | Build de producción                   |
+| `npm run start`           | Servir el build (`build` previo)      |
+| `npm run lint`            | ESLint                                |
+| `npm run typecheck`       | TypeScript estricto                   |
+| `npm run format`          | Prettier (escribe)                    |
+| `npm run format:check`    | Prettier (solo comprueba)             |
+| `npm run validate`        | lint + typecheck + format:check       |
+| `npm run supabase:start`  | Arranca stack Supabase local (Docker) |
+| `npm run supabase:stop`   | Para stack Supabase local             |
+| `npm run supabase:status` | URLs y claves del entorno local       |
 
 Antes de abrir una PR:
 
@@ -60,8 +102,8 @@ CI en GitHub ejecuta lo mismo (más `build`) en PRs a `development` / `main`.
 
 Plantilla: [`.env.example`](../.env.example).
 
-En **Fase 1** no hay variables obligatorias para arrancar la app.  
-**Fase 2+** añadirá claves de Supabase (solo las públicas en cliente; nunca `service_role` en el browser).
+En **Fase 1** no hay variables obligatorias para arrancar la app Next.js.  
+**Fase 2+** usa `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (solo claves públicas en cliente; nunca `service_role` en el browser). Obtén los valores con `npx supabase status -o env` tras `supabase:start`.
 
 Reglas:
 
@@ -76,6 +118,7 @@ src/components/layout/   Shell (header, footer, nav prevista)
 src/components/ui/       shadcn/ui
 src/lib/                 Utilidades
 .github/workflows/ci.yml CI (Node 22)
+supabase/                Config CLI, migraciones, seed (Fase 2+)
 docs/                    Plan, arquitectura, seguridad, backlog
 AGENTS.md                Normas para agentes y colaboradores
 ```
@@ -91,16 +134,23 @@ AGENTS.md                Normas para agentes y colaboradores
 - Shell accesible (skip link, landmarks, foco)
 - Docs de planificación, ADR, plantillas issue/PR
 - Ramas `main` / `development` + ruleset de protección
+- Release `v0.1.0` en `main` (Fase 1)
+
+### Implementado (Fase 2 — en curso)
+
+- Supabase CLI como devDependency + `supabase init`
+- Scripts `supabase:start` / `stop` / `status`
+- Plantilla `.env.example` con vars Supabase locales
 
 ### Pendiente (no afirmar como hecho)
 
-- Supabase local / remoto, Auth, migraciones
+- Auth, esquema `profiles` / `organizations`, RLS
 - RLS y roles
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
 - Vitest / Playwright
 - Despliegue demo en Vercel (Fase 7)
-- Release / tag `v0.1.0` en `main` (solo cuando se ordene y valide)
+- Release / tag `v0.2.0` (solo al cerrar Fase 2 con validación humana)
 
 ## Troubleshooting
 
@@ -129,6 +179,16 @@ npx shadcn@latest add <component>
 ### WSL2 lento o paths raros
 
 Trabaja dentro del filesystem Linux (`~/...`), no desde `/mnt/c/...` si puedes evitarlo.
+
+### `supabase start` falla (Docker)
+
+- Comprueba `docker ps` en WSL.
+- En Docker Desktop, habilita integración WSL para tu distro.
+- Reinicia Docker Desktop tras cambios de red o VPN.
+
+### `supabase status` sin anon key
+
+Usa `npx supabase status -o env` y copia `ANON_KEY` (no confundir con Publishable/Secret de la tabla). Si no hay claves, arranca con `npm run supabase:start` y espera a que los servicios estén healthy.
 
 ## Relacionado
 
