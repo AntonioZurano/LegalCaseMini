@@ -1,6 +1,7 @@
 # Modelo de seguridad — LegalCase Mini
 
-> **Estado:** diseño **planificado**. Marcar como implementado solo lo verificado con pruebas.
+> **Estado:** diseño planificado + implementación parcial documentada abajo.  
+> Marcar como implementado solo lo verificado con pruebas.
 
 ## Objetivos
 
@@ -12,18 +13,28 @@
 
 ## Pilares
 
-| Pilar                        | Enfoque previsto                                                |
-| ---------------------------- | --------------------------------------------------------------- |
-| Aislamiento por organización | Cada fila tenant lleva `organization_id`; RLS filtra            |
-| Auth                         | Supabase Auth; **sin registro público** (invite-only / seed)    |
-| RLS                          | Habilitado en todas las tablas expuestas multiempresa           |
-| Roles                        | `admin`, `lawyer`, `assistant` en `organization_members`        |
-| Validación                   | Zod / validación server-side además de UI                       |
-| Secretos                     | `.env` local no versionado; `.env.example` sin valores secretos |
-| Claves                       | `anon` en cliente; `service_role` nunca en browser              |
-| Rutas protegidas             | Middleware / server checks de sesión                            |
-| Datos ficticios              | Seeds y demos                                                   |
-| Pruebas negativas            | Cross-org denial obligatorio (Fase 3 gate)                      |
+| Pilar                        | Enfoque previsto                                                 |
+| ---------------------------- | ---------------------------------------------------------------- |
+| Aislamiento por organización | Cada fila tenant lleva `organization_id`; RLS filtra             |
+| Auth                         | Supabase Auth; **sin registro público** (invite-only / seed)     |
+| RLS                          | Habilitado en tablas base F2-02; **políticas pendientes Fase 3** |
+| Roles                        | `admin`, `lawyer`, `assistant` en `organization_members`         |
+| Validación                   | Zod / validación server-side además de UI                        |
+| Secretos                     | `.env` local no versionado; `.env.example` sin valores secretos  |
+| Claves                       | `anon` en cliente; `service_role` nunca en browser               |
+| Rutas protegidas             | Middleware / server checks de sesión                             |
+| Datos ficticios              | Seeds y demos                                                    |
+| Pruebas negativas            | Cross-org denial obligatorio (Fase 3 gate)                       |
+
+## Estado de implementación (parcial)
+
+| Capacidad                                     | Estado                                      |
+| --------------------------------------------- | ------------------------------------------- |
+| Tablas `profiles` / `organizations` / members | Implementado (migración F2-02)              |
+| RLS enabled en esas tablas                    | Implementado (sin políticas = deny default) |
+| Políticas SELECT/INSERT/UPDATE/DELETE         | Pendiente Fase 3                            |
+| Auth login / invite-only                      | Pendiente F2-03                             |
+| Pruebas cross-org                             | Pendiente Fase 3 (gate)                     |
 
 ## Matriz de permisos inicial
 

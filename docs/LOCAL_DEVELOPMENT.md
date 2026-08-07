@@ -71,7 +71,13 @@ Parar el stack local:
 npm run supabase:stop
 ```
 
-La configuración versionada está en [`supabase/config.toml`](../supabase/config.toml). Migraciones en `supabase/migrations/` (esquema de negocio en issues posteriores).
+La configuración versionada está en [`supabase/config.toml`](../supabase/config.toml). Migraciones en `supabase/migrations/`.
+
+Tras clonar o cambiar migraciones:
+
+```bash
+npx supabase db reset   # aplica migraciones + seed; destruye datos locales
+```
 
 ## Scripts
 
@@ -141,11 +147,12 @@ AGENTS.md                Normas para agentes y colaboradores
 - Supabase CLI como devDependency + `supabase init`
 - Scripts `supabase:start` / `stop` / `status`
 - Plantilla `.env.example` con vars Supabase locales
+- Migración base: `profiles`, `organizations`, `organization_members` (RLS on, políticas en Fase 3)
 
 ### Pendiente (no afirmar como hecho)
 
-- Auth, esquema `profiles` / `organizations`, RLS
-- RLS y roles
+- Auth, seed ficticio, rutas protegidas
+- RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
 - Vitest / Playwright
