@@ -1,12 +1,36 @@
 import Link from "next/link";
 
+import { signOut } from "@/app/auth/actions";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { cn } from "@/lib/utils";
+
 const upcoming = [
   { label: "Clientes", note: "Pendiente — Fase 4" },
   { label: "Expedientes", note: "Pendiente — Fase 4" },
   { label: "Dashboard", note: "Pendiente — Fase 5" },
 ] as const;
 
-export function AppHeader() {
+async function getSessionEmail(): Promise<string | null> {
+  if (!hasSupabaseEnv()) {
+    return null;
+  }
+
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    return user?.email ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function AppHeader() {
+  const email = await getSessionEmail();
+
   return (
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
@@ -16,9 +40,30 @@ export function AppHeader() {
         >
           LegalCase Mini
         </Link>
-        <p className="text-xs text-muted-foreground sm:text-sm">
-          Demo técnica · datos ficticios
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="hidden text-xs text-muted-foreground sm:block sm:text-sm">
+            Demo técnica · datos ficticios
+          </p>
+          {email ? (
+            <div className="flex items-center gap-2">
+              <span className="max-w-[10rem] truncate text-xs text-muted-foreground sm:max-w-xs sm:text-sm">
+                {email}
+              </span>
+              <form action={signOut}>
+                <Button type="submit" variant="outline" size="sm">
+                  Salir
+                </Button>
+              </form>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            >
+              Entrar
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

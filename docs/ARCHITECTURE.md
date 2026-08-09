@@ -1,20 +1,21 @@
 # Arquitectura — LegalCase Mini
 
 > **Estado:** arquitectura **parcialmente iniciada**.  
-> Implementado: scaffold Next.js App Router + TypeScript estricto (F1-02).  
-> Pendiente: Supabase, Auth, RLS, dominio, despliegue demo.
+> Implementado: scaffold Next.js, Supabase local, esquema base, Auth invite-only (F2-03).  
+> Pendiente: rutas dashboard protegidas (F2-04), RLS, dominio, despliegue demo.
 
 ## Implementado ahora
 
 ```text
-src/app/                 App Router + shell accesible (header/main/footer)
-src/components/layout/   App shell (F1-07)
-src/components/ui/       shadcn/ui (Button)
-src/lib/utils.ts         utilidades cn()
+src/app/                 App Router + shell + Auth pages (login / recovery)
+src/lib/supabase/        Clientes browser/server + refresh de sesión
+src/proxy.ts             Refresco de cookies Auth (protección de rutas: F2-04)
+src/components/layout/   App shell con login/logout
+src/components/ui/       shadcn/ui
+supabase/                CLI, migraciones, config invite-only
 TypeScript               strict: true
 ESLint + Prettier        validate script
 Tailwind CSS v4          PostCSS + globals.css
-shadcn/ui                components.json (style base-nova)
 CI                       GitHub Actions (Node 22)
 ```
 

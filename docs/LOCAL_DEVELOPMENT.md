@@ -5,25 +5,42 @@ Guía para clonar, instalar y arrancar el proyecto en local.
 
 ## Requisitos
 
-| Herramienta    | Versión / notas                            |
-| -------------- | ------------------------------------------ |
-| Node.js        | **22+** (`engines.node` en `package.json`) |
-| npm            | el incluido con Node 22                    |
-| Git            | 2.x                                        |
-| Docker Desktop | para `supabase start` (Fase 2+)            |
-| Supabase CLI   | vía `npm install` (devDependency)          |
-| Sistema        | Linux / macOS / WSL2                       |
+| Herramienta    | Versión / notas                                       |
+| -------------- | ----------------------------------------------------- |
+| Node.js        | **22.x** (ver `.nvmrc` / `engines` en `package.json`) |
+| npm            | el incluido con Node 22                               |
+| Git            | 2.x                                                   |
+| Docker Desktop | para `supabase start` (Fase 2+)                       |
+| Supabase CLI   | vía `npm install` (devDependency)                     |
+| Sistema        | Linux / macOS / WSL2                                  |
 
 Comprobar:
 
 ```bash
-node -v   # debe ser v22.x o superior
+node -v   # debe ser v22.x (p. ej. v22.23.2)
 npm -v
 git -v
 docker -v # requerido para Supabase local
 ```
 
-Si tienes Node 20 u otra versión inferior, usa un version manager (`nvm`, `fnm`, `asdf`) e instala Node 22.
+### Activar Node 22 (obligatorio)
+
+El repo fija la major **22** en `.nvmrc` / `.node-version` y `package.json` → `engines.node: ">=22.0.0 <23"`.  
+`.npmrc` tiene `engine-strict=true`: `npm install` / `npm ci` **fallan** si no usas Node 22.
+
+Con **nvm** (recomendado en WSL):
+
+```bash
+cd ~/proyectos/LegalCaseMini
+nvm install    # lee .nvmrc → instala/usa la última 22.x estable disponible
+nvm use        # activa la versión del .nvmrc en esta shell
+nvm alias default 22   # opcional: default global de nvm
+node -v        # debe mostrar v22.x
+```
+
+Con **fnm** / **asdf**: respetan `.node-version` / `.nvmrc` al entrar en el directorio (si están configurados).
+
+Si tienes Node 20 u otra major, no uses el Node del sistema: cambia con el version manager de arriba.
 
 ### WSL2 + Docker
 
@@ -44,7 +61,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Debes ver el shell con avisos de demo y datos ficticios.
+El servidor de desarrollo escucha en el **puerto 3001** (`PORT` / `NEXT_PUBLIC_APP_URL` en `.env.local`, y `next dev --port 3001` en `package.json`).
+
+Abre [http://localhost:3001](http://localhost:3001). Debes ver el shell con avisos de demo y datos ficticios.
 
 ### Supabase local (Fase 2+)
 
@@ -59,6 +78,8 @@ npx supabase status -o env  # API_URL + ANON_KEY (JWT) para .env.local
 Variables típicas en `.env.local` (valores por defecto del CLI local):
 
 ```env
+PORT=3001
+NEXT_PUBLIC_APP_URL=http://localhost:3001
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY de `npx supabase status -o env`>
 ```
@@ -81,19 +102,19 @@ npx supabase db reset   # aplica migraciones + seed; destruye datos locales
 
 ## Scripts
 
-| Script                    | Descripción                           |
-| ------------------------- | ------------------------------------- |
-| `npm run dev`             | Servidor de desarrollo Next.js        |
-| `npm run build`           | Build de producción                   |
-| `npm run start`           | Servir el build (`build` previo)      |
-| `npm run lint`            | ESLint                                |
-| `npm run typecheck`       | TypeScript estricto                   |
-| `npm run format`          | Prettier (escribe)                    |
-| `npm run format:check`    | Prettier (solo comprueba)             |
-| `npm run validate`        | lint + typecheck + format:check       |
-| `npm run supabase:start`  | Arranca stack Supabase local (Docker) |
-| `npm run supabase:stop`   | Para stack Supabase local             |
-| `npm run supabase:status` | URLs y claves del entorno local       |
+| Script                    | Descripción                                      |
+| ------------------------- | ------------------------------------------------ |
+| `npm run dev`             | Servidor de desarrollo Next.js (**puerto 3001**) |
+| `npm run build`           | Build de producción                              |
+| `npm run start`           | Servir el build (`build` previo)                 |
+| `npm run lint`            | ESLint                                           |
+| `npm run typecheck`       | TypeScript estricto                              |
+| `npm run format`          | Prettier (escribe)                               |
+| `npm run format:check`    | Prettier (solo comprueba)                        |
+| `npm run validate`        | lint + typecheck + format:check                  |
+| `npm run supabase:start`  | Arranca stack Supabase local (Docker)            |
+| `npm run supabase:stop`   | Para stack Supabase local                        |
+| `npm run supabase:status` | URLs y claves del entorno local                  |
 
 Antes de abrir una PR:
 
@@ -148,10 +169,11 @@ AGENTS.md                Normas para agentes y colaboradores
 - Scripts `supabase:start` / `stop` / `status`
 - Plantilla `.env.example` con vars Supabase locales
 - Migración base: `profiles`, `organizations`, `organization_members` (RLS on, políticas en Fase 3)
+- Auth invite-only: login, logout, recuperación (ver [`AUTH.md`](AUTH.md))
 
 ### Pendiente (no afirmar como hecho)
 
-- Auth, seed ficticio, rutas protegidas
+- Seed ficticio, rutas dashboard protegidas
 - RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
@@ -161,15 +183,32 @@ AGENTS.md                Normas para agentes y colaboradores
 
 ## Troubleshooting
 
-### `engine` / Node version
+### `engine` / Node version / `EBADENGINE`
 
-Error de engines o fallos raros de tooling: actualiza a Node 22+.
-
-### Puerto 3000 ocupado
+El proyecto **exige Node 22.x**. Si ves `EBADENGINE` o `engine-strict`:
 
 ```bash
-npx next dev -p 3001
+cd ~/proyectos/LegalCaseMini
+nvm install && nvm use
+node -v   # v22.x
 ```
+
+Cierra y reabre la terminal (o Cursor) para que `npm run dev` use el Node nuevo. CI ya corre en Node 22.
+
+### Puerto por defecto (3001)
+
+El proyecto usa **3001** de forma estándar (`PORT=3001` en `.env.local`, `npm run dev` → `next dev --port 3001`).
+
+Si 3001 está ocupado, cambia el puerto en `.env.local` **y** en el script `dev` de `package.json`, y alinea `NEXT_PUBLIC_APP_URL` + redirects de Supabase (`supabase/config.toml`).
+
+```bash
+# ejemplo puntual (no olvides actualizar .env.local / APP_URL)
+npx next dev -p 3002
+```
+
+### Nombre del archivo de entorno
+
+Usa **`.env.local`** (convención Next.js). Un archivo llamado `.local.env` **no** se carga automáticamente.
 
 ### `npm ci` falla en CI pero no en local
 
@@ -200,6 +239,7 @@ Usa `npx supabase status -o env` y copia `ANON_KEY` (no confundir con Publishabl
 ## Relacionado
 
 - [`../README.md`](../README.md)
+- [`AUTH.md`](AUTH.md)
 - [`ARCHITECTURE.md`](ARCHITECTURE.md)
 - [`GIT_WORKFLOW.md`](GIT_WORKFLOW.md)
 - [`DEPLOYMENT_STRATEGY.md`](DEPLOYMENT_STRATEGY.md)
