@@ -181,7 +181,6 @@ AGENTS.md                Normas para agentes y colaboradores
 
 - Políticas RLS y pruebas cross-org (Fase 3, issues #35–#41)
 - Dominio de negocio (Fase 4+)
-- Tag GitHub `v0.2.0` tras smoke en `main`
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
 - Vitest / Playwright

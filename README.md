@@ -2,9 +2,9 @@
 
 Aplicación web **pública de demostración** para la gestión básica de clientes, expedientes, actuaciones y vencimientos de un pequeño despacho de abogados.
 
-> **Estado actual: Fase 2 — Supabase y Auth (`0.2.0` en release a `main`).**  
-> Foundation `v0.1.0` publicada. Auth invite-only, dashboard protegido, seed ≥2 orgs.  
-> **RLS con políticas: pendientes (Fase 3, issues #35–#41).** Tag `v0.2.0` solo tras validación humana.
+> **Estado actual: Fase 2 publicada (`v0.2.0` en `main`).**  
+> Auth invite-only, dashboard protegido, seed ≥2 orgs.  
+> **RLS con políticas: pendientes (Fase 3, issues #35–#41).**
 
 ## Objetivo
 
@@ -74,7 +74,7 @@ CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — **no mergear si f
 - Next.js App Router, TypeScript estricto, Tailwind v4, shadcn/ui
 - Shell accesible, ESLint/Prettier/`validate`, CI Node 22
 
-### Implementado (Fase 2) — `0.2.0` (release a `main`; tag tras smoke)
+### Implementado (Fase 2) — `v0.2.0` en `main`
 
 - Supabase local + migraciones `profiles` / `organizations` / `organization_members`
 - Auth invite-only (login, logout, recuperación; sin signup público)
@@ -86,7 +86,7 @@ CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — **no mergear si f
 
 - **Fase 3:** políticas RLS y pruebas cross-org — issues [#35](https://github.com/AntonioZurano/LegalCaseMini/issues/35)–[#41](https://github.com/AntonioZurano/LegalCaseMini/issues/41)
 - Fases 4–7: clientes/expedientes, UX, calidad, demo Vercel
-- Tag GitHub `v0.2.0` tras validación humana en `main`
+- Tag `v0.2.0` publicado; siguiente: Fase 3
 
 ## Stack
 
@@ -98,15 +98,15 @@ Previsto:     Zod · RHF · Vitest · Playwright · Vercel
 
 ## Fases
 
-| Fase | Nombre                      | Estado                                    |
-| ---- | --------------------------- | ----------------------------------------- |
-| 1    | Base técnica y repositorio  | Completada (`v0.1.0` en `main`)           |
-| 2    | Supabase, PostgreSQL y Auth | Completada (`0.2.0`; tag tras validación) |
-| 3    | Seguridad y RLS             | Issues #35–#41; implementación pendiente  |
-| 4    | Dominio de negocio          | Pendiente                                 |
-| 5    | UX y accesibilidad          | Pendiente                                 |
-| 6    | Calidad y pruebas           | Pendiente                                 |
-| 7    | Presentación y release      | Pendiente                                 |
+| Fase | Nombre                      | Estado                                   |
+| ---- | --------------------------- | ---------------------------------------- |
+| 1    | Base técnica y repositorio  | Completada (`v0.1.0` en `main`)          |
+| 2    | Supabase, PostgreSQL y Auth | Completada (`v0.2.0` en `main`)          |
+| 3    | Seguridad y RLS             | Issues #35–#41; implementación pendiente |
+| 4    | Dominio de negocio          | Pendiente                                |
+| 5    | UX y accesibilidad          | Pendiente                                |
+| 6    | Calidad y pruebas           | Pendiente                                |
+| 7    | Presentación y release      | Pendiente                                |
 
 ## Seguridad
 
@@ -156,4 +156,3 @@ Releases solo desde `main` tras validación. [`docs/GIT_WORKFLOW.md`](docs/GIT_W
 ## Próximo paso
 
 - Producto: **Fase 3 — Seguridad y RLS** empezando por [#35](https://github.com/AntonioZurano/LegalCaseMini/issues/35) (F3-01).
-- Tras merge de este release a `main`: smoke local; luego tag `v0.2.0` solo con orden humana.

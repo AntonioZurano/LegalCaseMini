@@ -13,7 +13,7 @@ Los tags GitHub Release se crean **solo** tras validación humana en `main`.
 
 ## [0.2.0] — 2026-08-09
 
-Release de **Fase 2 — Supabase, PostgreSQL y autenticación** (contenido en `main` vía PR de release; tag `v0.2.0` tras smoke humano).
+Release de **Fase 2 — Supabase, PostgreSQL y autenticación**. Tag `v0.2.0` en `main`.
 
 ### Added
 

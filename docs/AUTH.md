@@ -196,4 +196,4 @@ supabase/config.toml   enable_signup = false (global); email provider on
 
 - Políticas RLS / roles (Fase 3).
 - OAuth social.
-- Release `v0.2.0` (orden humana).
+- Políticas RLS / roles (Fase 3).

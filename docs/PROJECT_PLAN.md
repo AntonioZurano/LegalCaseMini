@@ -2,7 +2,7 @@
 
 > **Estado del documento:** planificación vigente.  
 > **Fase 1:** completada; `v0.1.0` en `main`.  
-> **Fase 2:** completada (F2-01…F2-06); release `0.2.0` → `main` (tag `v0.2.0` tras validación humana).  
+> **Fase 2:** completada; `v0.2.0` en `main`.  
 > **Fase 3:** issues creadas en GitHub (#35–#41); RLS/políticas **no** implementadas.  
 > **Dominio:** no iniciado (gate F3-06).  
 > Norma de agentes: [`../AGENTS.md`](../AGENTS.md).
@@ -130,8 +130,7 @@ Documentados aquí; YAML funcional en issue `F1-06`:
 ### Estado
 
 **Completada** (issues F2-01 … F2-06, #21–#26).  
-Versión de paquete / changelog `0.2.0` en este release a `main`.  
-Tag GitHub `v0.2.0`: **solo tras smoke humano** (agentes no crean el tag sin orden).
+Versión de paquete / changelog `0.2.0`. Tag GitHub `v0.2.0` publicado en `main` tras smoke.
 
 ### Objetivo
 
