@@ -38,7 +38,13 @@ export async function signIn(
     };
   }
 
-  redirect("/");
+  const nextRaw = String(formData.get("next") ?? "").trim();
+  const next =
+    nextRaw.startsWith("/") && !nextRaw.startsWith("//")
+      ? nextRaw
+      : "/dashboard";
+
+  redirect(next);
 }
 
 export async function signOut(): Promise<void> {

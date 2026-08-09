@@ -10,11 +10,16 @@ import { Label } from "@/components/ui/label";
 
 const initialState: AuthActionState = { error: null, success: null };
 
-export function LoginForm() {
+type LoginFormProps = {
+  nextPath?: string;
+};
+
+export function LoginForm({ nextPath = "/dashboard" }: LoginFormProps) {
   const [state, formAction, pending] = useActionState(signIn, initialState);
 
   return (
     <form action={formAction} className="mt-8 space-y-4">
+      <input type="hidden" name="next" value={nextPath} />
       <div className="space-y-2">
         <Label htmlFor="email">Correo</Label>
         <Input

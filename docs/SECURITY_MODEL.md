@@ -34,7 +34,7 @@
 | RLS enabled en esas tablas                    | Implementado (sin políticas = deny default) |
 | Políticas SELECT/INSERT/UPDATE/DELETE         | Pendiente Fase 3                            |
 | Auth login / invite-only                      | Implementado F2-03 (signup público off)     |
-| Protección rutas dashboard                    | Pendiente F2-04                             |
+| Protección rutas dashboard                    | Implementado F2-04 (proxy + page check)     |
 | Pruebas cross-org                             | Pendiente Fase 3 (gate)                     |
 
 ## Matriz de permisos inicial

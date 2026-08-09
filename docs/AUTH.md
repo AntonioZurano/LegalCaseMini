@@ -1,17 +1,17 @@
 # Autenticación — LegalCase Mini
 
-> **Estado (F2-03):** login, logout y recuperación de contraseña implementados en local.  
+> **Estado (F2-04):** login/logout/recuperación + **dashboard protegido** en servidor.  
 > **Registro público:** deshabilitado (invite-only / seed).  
-> **Rutas protegidas de dashboard:** F2-04.  
 > **RLS / roles:** Fase 3.
 
 ## Modelo
 
 | Capacidad            | Comportamiento                                                        |
 | -------------------- | --------------------------------------------------------------------- |
-| Login                | Email + contraseña (`/login`)                                         |
+| Login                | Email + contraseña (`/login`) → redirect a `/dashboard`               |
 | Logout               | Server action desde el header                                         |
 | Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password`          |
+| Rutas protegidas     | `/dashboard` (proxy + check en página); sin sesión → `/login`         |
 | Signup público       | **No** (`[auth] enable_signup = false`; email provider on para login) |
 | Creación de usuarios | Seed (F2-05) o Studio / Admin API (solo local/demo)                   |
 
@@ -34,6 +34,30 @@ npx supabase status -o env   # API_URL + ANON_KEY → .env.local
 2. En `/forgot-password` introduce el correo de un usuario existente.
 3. Abre Mailpit: [http://127.0.0.1:54324](http://127.0.0.1:54324).
 4. Sigue el enlace → callback intercambia el código → `/auth/update-password`.
+
+## Rutas protegidas (F2-04)
+
+| Ruta         | Acceso                                     |
+| ------------ | ------------------------------------------ |
+| `/dashboard` | Requiere sesión (proxy + server component) |
+| `/login`     | Público; si hay sesión → `/dashboard`      |
+
+Implementación:
+
+1. `src/proxy.ts` → `updateSession` en `src/lib/supabase/middleware.ts` comprueba `getUser()` y redirige.
+2. `src/app/dashboard/page.tsx` vuelve a comprobar sesión (defensa en profundidad).
+3. No es autorización por rol (eso es Fase 3 / RLS).
+
+Probar:
+
+```bash
+# Sin sesión (ventana privada):
+open http://localhost:3001/dashboard
+# → debe ir a /login?next=/dashboard
+
+# Con sesión:
+# login → /dashboard visible; header muestra enlace Dashboard
+```
 
 ## Crear un usuario de prueba (hasta F2-05)
 
@@ -120,16 +144,16 @@ npx supabase start
 
 ```text
 src/lib/supabase/     client, server, middleware helper, env
-src/proxy.ts           refresco de sesión (cookies; Next.js 16 proxy)
+src/proxy.ts           refresco de sesión + protección `/dashboard`
+src/app/dashboard/     área autenticada (stub F2-04)
 src/app/login/         UI login
 src/app/forgot-password/
 src/app/auth/          actions, callback, update-password
-supabase/config.toml   enable_signup = false
+supabase/config.toml   enable_signup = false (global); email provider on
 ```
 
 ## Fuera de alcance aquí
 
-- Protección de `/dashboard` (F2-04).
 - Seed multi-org (F2-05).
-- Políticas RLS (Fase 3).
+- Políticas RLS / roles (Fase 3).
 - OAuth social.

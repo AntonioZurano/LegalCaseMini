@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const upcoming = [
   { label: "Clientes", note: "Pendiente — Fase 4" },
   { label: "Expedientes", note: "Pendiente — Fase 4" },
-  { label: "Dashboard", note: "Pendiente — Fase 5" },
+  { label: "Dashboard UX", note: "Pendiente — Fase 5" },
 ] as const;
 
 async function getSessionEmail(): Promise<string | null> {
@@ -46,6 +46,15 @@ export async function AppHeader() {
           </p>
           {email ? (
             <div className="flex items-center gap-2">
+              <Link
+                href="/dashboard"
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "hidden sm:inline-flex",
+                )}
+              >
+                Dashboard
+              </Link>
               <span className="max-w-[10rem] truncate text-xs text-muted-foreground sm:max-w-xs sm:text-sm">
                 {email}
               </span>
