@@ -2,9 +2,9 @@
 
 Aplicación web **pública de demostración** para la gestión básica de clientes, expedientes, actuaciones y vencimientos de un pequeño despacho de abogados.
 
-> **Estado actual: Fase 2 — Supabase y Auth en curso en `development`.**  
-> Foundation (`v0.1.0`) en `main`. Auth invite-only (login/logout/recuperación).  
-> Pendiente: seed, protección dashboard, RLS, dominio.
+> **Estado actual: Fase 2 — Supabase y Auth completada en `development`.**  
+> Foundation (`v0.1.0`) en `main`. Auth invite-only, dashboard protegido, seed ≥2 orgs.  
+> **RLS con políticas y dominio de negocio: pendientes.** Release `v0.2.0` solo con orden humana.
 
 ## Objetivo
 
@@ -31,86 +31,96 @@ Servir como evidencia profesional en GitHub de conocimientos en:
 
 ## Arranque rápido
 
-Requisitos: **Node.js 22.x** (ver `.nvmrc`) y npm.
+Requisitos: **Node.js 22.x** (ver `.nvmrc`), npm, Docker (para Supabase local).
 
 ```bash
 git clone https://github.com/AntonioZurano/LegalCaseMini.git
 cd LegalCaseMini
 git checkout development
+nvm install && nvm use          # Node 22
 npm install
 cp .env.example .env.local
+npm run supabase:start
+npx supabase status -o env      # copiar API_URL y ANON_KEY a .env.local
+npm run db:reset                # migraciones + seed ficticio (opcional pero recomendado)
 npm run dev
 ```
 
-Abre [http://localhost:3001](http://localhost:3001) (puerto configurado en `.env.local` / `package.json`).
-
-Plantilla de entorno: [`.env.example`](.env.example). Auth: [`docs/AUTH.md`](docs/AUTH.md).
+Abre [http://localhost:3001](http://localhost:3001).  
+Auth y seed: [`docs/AUTH.md`](docs/AUTH.md) · Setup: [`docs/LOCAL_DEVELOPMENT.md`](docs/LOCAL_DEVELOPMENT.md).
 
 ### Scripts
 
-| Script                 | Descripción                              |
-| ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Servidor de desarrollo (puerto **3001**) |
-| `npm run build`        | Build de producción                      |
-| `npm run start`        | Servir build                             |
-| `npm run lint`         | ESLint                                   |
-| `npm run typecheck`    | TypeScript estricto                      |
-| `npm run format`       | Prettier (escribe)                       |
-| `npm run format:check` | Prettier (comprueba)                     |
-| `npm run validate`     | lint + typecheck + format:check          |
+| Script                   | Descripción                              |
+| ------------------------ | ---------------------------------------- |
+| `npm run dev`            | Servidor de desarrollo (puerto **3001**) |
+| `npm run build`          | Build de producción                      |
+| `npm run start`          | Servir build                             |
+| `npm run lint`           | ESLint                                   |
+| `npm run typecheck`      | TypeScript estricto                      |
+| `npm run format`         | Prettier (escribe)                       |
+| `npm run format:check`   | Prettier (comprueba)                     |
+| `npm run validate`       | lint + typecheck + format:check          |
+| `npm run supabase:start` | Stack Supabase local (Docker)            |
+| `npm run supabase:stop`  | Parar Supabase local                     |
+| `npm run db:reset`       | Migraciones + seed ficticio              |
 
 CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — **no mergear si falla**.
 
 ## Implementado vs pendiente
 
-### Implementado (Fase 1)
+### Implementado (Fase 1) — `v0.1.0` en `main`
 
 - Next.js App Router, TypeScript estricto, Tailwind v4, shadcn/ui
-- Shell accesible con avisos de demo / datos ficticios
-- ESLint, Prettier, `validate`
-- GitHub Actions (Node 22)
-- Plantillas issue/PR, docs de plan/ADR, protecciones de rama
+- Shell accesible, ESLint/Prettier/`validate`, CI Node 22
 
-### Implementado (Fase 2 parcial)
+### Implementado (Fase 2) — en `development`
 
-- Supabase local + migración `profiles` / `organizations` / `organization_members`
+- Supabase local + migraciones `profiles` / `organizations` / `organization_members`
 - Auth invite-only (login, logout, recuperación; sin signup público)
+- Dashboard protegido (`/dashboard`) en proxy + server check
+- Seed ≥2 organizaciones y 4 usuarios ficticios (`npm run db:reset`)
+- Docs Auth / env ([`docs/AUTH.md`](docs/AUTH.md), `.env.example`)
 
-### Pendiente
+### Pendiente (no afirmar como hecho)
 
-- F2-04…F2-06: dashboard protegido, seed, docs Auth finales
-- Fase 3: RLS y aislamiento multiempresa (gate)
-- Fases 4–7: dominio, UX, calidad, demo Vercel
-- Release `v0.2.0` cuando se cierre Fase 2 (orden humana)
+- **Fase 3:** políticas RLS y pruebas cross-org (gate a dominio)
+- Fases 4–7: clientes/expedientes, UX, calidad, demo Vercel
+- Release `v0.2.0` (`development` → `main`) solo con validación humana
 
 ## Stack
 
 ```text
 Implementado: Next.js · React · TypeScript · Tailwind · shadcn/ui · Supabase · Auth · GitHub Actions
-Previsto:     RLS · Zod · RHF · Vitest · Playwright · Vercel
+Parcial:      RLS enabled sin políticas de acceso (Fase 3)
+Previsto:     Zod · RHF · Vitest · Playwright · Vercel
 ```
-
-Detalle: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · ADR: [`docs/decisions/`](docs/decisions/).
 
 ## Fases
 
 | Fase | Nombre                      | Estado                          |
 | ---- | --------------------------- | ------------------------------- |
 | 1    | Base técnica y repositorio  | Completada (`v0.1.0` en `main`) |
-| 2    | Supabase, PostgreSQL y Auth | En curso en `development`       |
+| 2    | Supabase, PostgreSQL y Auth | Completada en `development`     |
 | 3    | Seguridad y RLS             | Pendiente                       |
 | 4    | Dominio de negocio          | Pendiente                       |
 | 5    | UX y accesibilidad          | Pendiente                       |
 | 6    | Calidad y pruebas           | Pendiente                       |
 | 7    | Presentación y release      | Pendiente                       |
 
-Plan: [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md).  
-Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md).
-
 ## Seguridad
 
-Auth invite-only implementado (F2-03). Aislamiento RLS **pendiente Fase 3**.  
-Gate: no iniciar dominio (Fase 4) sin pruebas cross-org. Ver [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md).
+| Tema                        | Estado                                 |
+| --------------------------- | -------------------------------------- |
+| Invite-only / sin signup    | Implementado                           |
+| Rutas `/dashboard`          | Protegidas server-side                 |
+| Clave `anon` en cliente     | Sí; ver `.env.example`                 |
+| `service_role` en browser   | **Prohibido**                          |
+| RLS enabled en tablas base  | Sí                                     |
+| Políticas RLS / aislamiento | **Pendiente Fase 3** (no implementado) |
+
+Gate: no iniciar dominio (Fase 4) sin pruebas cross-org.  
+Detalle: [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md) · [`docs/AUTH.md`](docs/AUTH.md).
 
 ## Flujo Git
 
@@ -126,6 +136,7 @@ Releases solo desde `main` tras validación. [`docs/GIT_WORKFLOW.md`](docs/GIT_W
 | ------------------------------------------------------------ | ----------------------------------- |
 | [`AGENTS.md`](AGENTS.md)                                     | Normas para agentes y colaboradores |
 | [`docs/LOCAL_DEVELOPMENT.md`](docs/LOCAL_DEVELOPMENT.md)     | Setup local                         |
+| [`docs/AUTH.md`](docs/AUTH.md)                               | Auth, seed, env, rutas protegidas   |
 | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)               | Siete fases                         |
 | [`docs/ISSUE_BACKLOG.md`](docs/ISSUE_BACKLOG.md)             | Backlog                             |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)               | Arquitectura                        |
@@ -143,5 +154,5 @@ Releases solo desde `main` tras validación. [`docs/GIT_WORKFLOW.md`](docs/GIT_W
 
 ## Próximo paso
 
-Tras validar Fase 1 (y cuando se ordene): PR de release `development` → `main` para `v0.1.0`.  
-Siguiente fase de producto: **Fase 2 — Supabase y Auth** (lote de issues con OK humano).
+- Producto: **Fase 3 — Seguridad y RLS** (lote de issues con OK humano).
+- Release: `v0.2.0` solo cuando se ordene PR `development` → `main` y validación humana.

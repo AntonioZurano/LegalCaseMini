@@ -175,11 +175,13 @@ AGENTS.md                Normas para agentes y colaboradores
 - Auth invite-only: login, logout, recuperación (ver [`AUTH.md`](AUTH.md))
 - Dashboard protegido en `/dashboard` (proxy + server check)
 - Seed ficticio ≥2 organizaciones y 4 usuarios demo (`npm run db:reset`)
+- Docs Auth / env (F2-06): anon vs service_role, invite-only, seed
 
 ### Pendiente (no afirmar como hecho)
 
-- Docs Auth finales / pulido (F2-06)
-- RLS y roles (políticas)
+- Políticas RLS y pruebas cross-org (Fase 3)
+- Dominio de negocio (Fase 4+)
+- Release `v0.2.0` en `main` (orden humana)
 - RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio

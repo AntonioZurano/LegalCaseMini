@@ -1,8 +1,9 @@
 # Plan de proyecto — LegalCase Mini
 
 > **Estado del documento:** planificación vigente.  
-> **Fase 1:** completada en `development` (pendiente release a `main` bajo orden humana).  
-> **Implementación de negocio:** no iniciada.  
+> **Fase 1:** completada; release `v0.1.0` en `main`.  
+> **Fase 2:** completada en `development` (F2-01…F2-06); release `v0.2.0` pendiente de orden humana.  
+> **RLS / dominio:** no iniciados.  
 > Norma de agentes: [`../AGENTS.md`](../AGENTS.md).
 
 Este plan divide la entrega en **siete fases** incrementales, verificables y trazables en GitHub.
@@ -124,6 +125,11 @@ Documentados aquí; YAML funcional en issue `F1-06`:
 
 ## Fase 2 — Supabase, PostgreSQL y autenticación
 
+### Estado
+
+**Completada en `development`** (issues F2-01 … F2-06).  
+Release / tag `v0.2.0` en `main`: **no creado** hasta orden y validación humana.
+
 ### Objetivo
 
 Crear la infraestructura de datos y autenticación reproducible.
@@ -167,11 +173,11 @@ Crear la infraestructura de datos y autenticación reproducible.
 
 ### Criterios de aceptación
 
-- [ ] Migraciones aplican desde cero.
-- [ ] Login/logout/recuperación funcionan con usuarios seed.
-- [ ] Rutas de dashboard exigen sesión.
-- [ ] No hay registro público habilitado (o está explícitamente deshabilitado y documentado).
-- [ ] `.env.example` actualizado.
+- [x] Migraciones aplican desde cero.
+- [x] Login/logout/recuperación funcionan con usuarios seed.
+- [x] Rutas de dashboard exigen sesión.
+- [x] No hay registro público habilitado (o está explícitamente deshabilitado y documentado).
+- [x] `.env.example` actualizado.
 
 ### Pruebas
 
