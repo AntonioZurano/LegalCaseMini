@@ -1,19 +1,19 @@
 # Autenticación — LegalCase Mini
 
-> **Estado (F2-04):** login/logout/recuperación + **dashboard protegido** en servidor.  
+> **Estado (F2-05):** Auth + dashboard protegido + **seed local ≥2 orgs**.  
 > **Registro público:** deshabilitado (invite-only / seed).  
 > **RLS / roles:** Fase 3.
 
 ## Modelo
 
-| Capacidad            | Comportamiento                                                        |
-| -------------------- | --------------------------------------------------------------------- |
-| Login                | Email + contraseña (`/login`) → redirect a `/dashboard`               |
-| Logout               | Server action desde el header                                         |
-| Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password`          |
-| Rutas protegidas     | `/dashboard` (proxy + check en página); sin sesión → `/login`         |
-| Signup público       | **No** (`[auth] enable_signup = false`; email provider on para login) |
-| Creación de usuarios | Seed (F2-05) o Studio / Admin API (solo local/demo)                   |
+| Capacidad            | Comportamiento                                                         |
+| -------------------- | ---------------------------------------------------------------------- |
+| Login                | Email + contraseña (`/login`) → redirect a `/dashboard`                |
+| Logout               | Server action desde el header                                          |
+| Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password`           |
+| Rutas protegidas     | `/dashboard` (proxy + check en página); sin sesión → `/login`          |
+| Signup público       | **No** (`[auth] enable_signup = false`; email provider on para login)  |
+| Creación de usuarios | Seed F2-05 (`npm run db:reset`) o Studio / Admin API (solo local/demo) |
 
 Solo se usa la clave **anon** en cliente y servidor Next.js. Nunca `service_role` en el browser.
 
@@ -34,6 +34,30 @@ npx supabase status -o env   # API_URL + ANON_KEY → .env.local
 2. En `/forgot-password` introduce el correo de un usuario existente.
 3. Abre Mailpit: [http://127.0.0.1:54324](http://127.0.0.1:54324).
 4. Sigue el enlace → callback intercambia el código → `/auth/update-password`.
+
+## Seed de desarrollo (F2-05)
+
+Reproducible con:
+
+```bash
+npm run db:reset   # migraciones + supabase/seed.sql (destruye datos locales)
+```
+
+### Credenciales ficticias (solo local)
+
+Contraseña compartida de seed (no productiva): `LcmLocalSeed_7kQ9mN2p`
+
+| Email                       | Rol en org | Organización        |
+| --------------------------- | ---------- | ------------------- |
+| `admin.norte@example.com`   | admin      | Despacho Norte Demo |
+| `abogado.norte@example.com` | lawyer     | Despacho Norte Demo |
+| `admin.sur@example.com`     | admin      | Despacho Sur Demo   |
+| `asistente.sur@example.com` | assistant  | Despacho Sur Demo   |
+
+Dos organizaciones garantizan material para pruebas RLS (Fase 3).  
+El seed inserta `auth.users` + `auth.identities` + `profiles` + `organization_members` vía SQL local (no usar este patrón en producción remota).
+
+El usuario manual `demo.abogado@example.com` (si lo creaste a mano) **desaparece** tras `db:reset`; usa las cuentas de la tabla.
 
 ## Rutas protegidas (F2-04)
 
@@ -59,10 +83,10 @@ open http://localhost:3001/dashboard
 # login → /dashboard visible; header muestra enlace Dashboard
 ```
 
-## Crear un usuario de prueba (hasta F2-05)
+## Crear un usuario extra (opcional, hasta ampliar seed)
 
-Con signup deshabilitado, crea usuarios solo vía Admin (local) o Studio.  
-Usa **correo ficticio** y una **contraseña aleatoria** (no reutilices contraseñas de ejemplos públicos ni de brechas).
+Además del seed F2-05, puedes crear usuarios solo vía Admin (local) o Studio.  
+Usa **correo ficticio** y una **contraseña aleatoria**.
 
 ### Opción A — desde el prompt (recomendado)
 
@@ -154,6 +178,6 @@ supabase/config.toml   enable_signup = false (global); email provider on
 
 ## Fuera de alcance aquí
 
-- Seed multi-org (F2-05).
+- Docs Auth finales / checklist (F2-06).
 - Políticas RLS / roles (Fase 3).
 - OAuth social.

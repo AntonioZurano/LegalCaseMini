@@ -121,6 +121,10 @@ También:
 - Desarrollo local: `npm run supabase:stop` no basta; usar `npx supabase db reset` para reconstruir desde migraciones (destruye datos locales).
 - Revertir esta migración: nueva migración que haga `drop table` en orden `organization_members` → `organizations` / `profiles`, y `drop function public.set_updated_at` si ya no se usa. No editar migraciones ya aplicadas en entornos compartidos.
 
+## Seeds
+
+Seed local F2-05 (`supabase/seed.sql`): dos organizaciones ficticias y cuatro usuarios con roles `admin` / `lawyer` / `assistant`. Ver [`AUTH.md`](AUTH.md).
+
 ## Reglas
 
 - Nombres `snake_case`.

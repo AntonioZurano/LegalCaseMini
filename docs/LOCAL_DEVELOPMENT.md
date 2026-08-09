@@ -94,11 +94,13 @@ npm run supabase:stop
 
 La configuración versionada está en [`supabase/config.toml`](../supabase/config.toml). Migraciones en `supabase/migrations/`.
 
-Tras clonar o cambiar migraciones:
+Tras clonar o cambiar migraciones / seed:
 
 ```bash
-npx supabase db reset   # aplica migraciones + seed; destruye datos locales
+npm run db:reset   # aplica migraciones + seed ficticio; destruye datos locales
 ```
+
+Credenciales demo: ver [`AUTH.md`](AUTH.md) (sección Seed F2-05).
 
 ## Scripts
 
@@ -115,6 +117,7 @@ npx supabase db reset   # aplica migraciones + seed; destruye datos locales
 | `npm run supabase:start`  | Arranca stack Supabase local (Docker)            |
 | `npm run supabase:stop`   | Para stack Supabase local                        |
 | `npm run supabase:status` | URLs y claves del entorno local                  |
+| `npm run db:reset`        | Reset DB local (migraciones + seed ficticio)     |
 
 Antes de abrir una PR:
 
@@ -171,11 +174,12 @@ AGENTS.md                Normas para agentes y colaboradores
 - Migración base: `profiles`, `organizations`, `organization_members` (RLS on, políticas en Fase 3)
 - Auth invite-only: login, logout, recuperación (ver [`AUTH.md`](AUTH.md))
 - Dashboard protegido en `/dashboard` (proxy + server check)
+- Seed ficticio ≥2 organizaciones y 4 usuarios demo (`npm run db:reset`)
 
 ### Pendiente (no afirmar como hecho)
 
-- Seed ficticio (F2-05)
-- Docs Auth finales (F2-06)
+- Docs Auth finales / pulido (F2-06)
+- RLS y roles (políticas)
 - RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
