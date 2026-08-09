@@ -12,7 +12,7 @@
 | Login                | Email + contraseña (`/login`)                                |
 | Logout               | Server action desde el header                                |
 | Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password` |
-| Signup público       | **No** (`enable_signup = false` en `supabase/config.toml`)   |
+| Signup público       | **No** (`[auth] enable_signup = false`; email provider on para login) |
 | Creación de usuarios | Seed (F2-05) o Studio / Admin API (solo local/demo)          |
 
 Solo se usa la clave **anon** en cliente y servidor Next.js. Nunca `service_role` en el browser.
@@ -56,42 +56,24 @@ DEMO_PASSWORD="$(openssl rand -base64 24 | tr -d '/+=' | head -c 24)"
 echo "Guarda esta contraseña ahora: ${DEMO_PASSWORD}"
 ```
 
-2. Crea el usuario (email ficticio, confirmado; signup público sigue desactivado):
+2. Crea el usuario (email ficticio, confirmado; signup público sigue desactivado).  
+   **Sin `jq`** — usa Python (incluido en WSL):
 
 ```bash
 eval "$(npx supabase status -o env)"
 
-curl -sS -X POST "${API_URL}/auth/v1/admin/users" \
-  -H "apikey: ${SERVICE_ROLE_KEY}" \
-  -H "Authorization: Bearer ${SERVICE_ROLE_KEY}" \
-  -H "Content-Type: application/json" \
-  -d "$(jq -n \
-    --arg email "demo.abogado@example.com" \
-    --arg password "${DEMO_PASSWORD}" \
-    '{email:$email, password:$password, email_confirm:true, user_metadata:{full_name:"Demo Abogado"}}')"
-```
+# Reutiliza DEMO_PASSWORD de la misma shell (paso 1), o asígnala antes:
+# DEMO_PASSWORD='tu-clave-aleatoria-guardada'
 
-Si no tienes `jq`, equivalente con Python:
-
-```bash
-eval "$(npx supabase status -o env)"
-
-python3 - <<'PY' | curl -sS -X POST "${API_URL}/auth/v1/admin/users" \
+python3 -c 'import json,os; print(json.dumps({"email":"demo.abogado@example.com","password":os.environ["DEMO_PASSWORD"],"email_confirm":True,"user_metadata":{"full_name":"Demo Abogado"}}))' \
+| curl -sS -X POST "${API_URL}/auth/v1/admin/users" \
   -H "apikey: ${SERVICE_ROLE_KEY}" \
   -H "Authorization: Bearer ${SERVICE_ROLE_KEY}" \
   -H "Content-Type: application/json" \
   -d @-
-import json, os
-print(json.dumps({
-  "email": "demo.abogado@example.com",
-  "password": os.environ["DEMO_PASSWORD"],
-  "email_confirm": True,
-  "user_metadata": {"full_name": "Demo Abogado"},
-}))
-PY
 ```
 
-(Asegúrate de haber exportado `DEMO_PASSWORD` en la misma shell.)
+Debes ver un JSON con `"id"` y `"email"`. Si sale `bad_json`, `DEMO_PASSWORD` no está definida en esa shell.
 
 3. Login en http://localhost:3001/login:
 

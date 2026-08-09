@@ -222,9 +222,10 @@ web3 = 30
 # secret = ""
 
 [auth.email]
-# Allow/disallow new user signups via email to your project.
-# Invite-only / seed: public email signup disabled (F2-03).
-enable_signup = false
+# Keep email provider ON so existing users can sign in with password.
+# Public signup is blocked by [auth].enable_signup = false (invite-only).
+# If this is false, GoTrue returns "Email logins are disabled".
+enable_signup = true
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
 double_confirm_changes = true
