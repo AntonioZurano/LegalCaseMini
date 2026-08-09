@@ -7,7 +7,21 @@ export const metadata: Metadata = {
   title: "Iniciar sesión",
 };
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{ next?: string }>;
+};
+
+function safeNextPath(next: string | undefined): string {
+  if (next && next.startsWith("/") && !next.startsWith("//")) {
+    return next;
+  }
+  return "/dashboard";
+}
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const params = await searchParams;
+  const nextPath = safeNextPath(params.next);
+
   return (
     <main
       id="contenido-principal"
@@ -18,11 +32,11 @@ export default function LoginPage() {
         Iniciar sesión
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Acceso invite-only: no hay registro público. Los usuarios de demo se
-        crean por seed o desde Studio (datos ficticios).
+        Acceso invite-only: no hay registro público. Tras el login irás al
+        dashboard (ruta protegida).
       </p>
 
-      <LoginForm />
+      <LoginForm nextPath={nextPath} />
 
       <p className="mt-8 text-center text-sm text-muted-foreground">
         <Link

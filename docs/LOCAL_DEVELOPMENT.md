@@ -170,10 +170,12 @@ AGENTS.md                Normas para agentes y colaboradores
 - Plantilla `.env.example` con vars Supabase locales
 - Migración base: `profiles`, `organizations`, `organization_members` (RLS on, políticas en Fase 3)
 - Auth invite-only: login, logout, recuperación (ver [`AUTH.md`](AUTH.md))
+- Dashboard protegido en `/dashboard` (proxy + server check)
 
 ### Pendiente (no afirmar como hecho)
 
-- Seed ficticio, rutas dashboard protegidas
+- Seed ficticio (F2-05)
+- Docs Auth finales (F2-06)
 - RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio

@@ -28,11 +28,15 @@ export default function Home() {
         <p className="font-medium">Datos ficticios y alcance limitado</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li>
-            Login disponible en{" "}
+            Login en{" "}
             <a href="/login" className="underline-offset-4 hover:underline">
               /login
             </a>
-            ; no hay alta pública de usuarios.
+            ; dashboard protegido en{" "}
+            <a href="/dashboard" className="underline-offset-4 hover:underline">
+              /dashboard
+            </a>{" "}
+            (sin sesión → redirect).
           </li>
           <li>
             Cualquier dato de demo será ficticio (sin DNI, teléfonos ni
