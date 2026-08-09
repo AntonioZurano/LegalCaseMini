@@ -148,10 +148,11 @@ AGENTS.md                Normas para agentes y colaboradores
 - Scripts `supabase:start` / `stop` / `status`
 - Plantilla `.env.example` con vars Supabase locales
 - Migración base: `profiles`, `organizations`, `organization_members` (RLS on, políticas en Fase 3)
+- Auth invite-only: login, logout, recuperación (ver [`AUTH.md`](AUTH.md))
 
 ### Pendiente (no afirmar como hecho)
 
-- Auth, seed ficticio, rutas protegidas
+- Seed ficticio, rutas dashboard protegidas
 - RLS y roles (políticas)
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
@@ -200,6 +201,7 @@ Usa `npx supabase status -o env` y copia `ANON_KEY` (no confundir con Publishabl
 ## Relacionado
 
 - [`../README.md`](../README.md)
+- [`AUTH.md`](AUTH.md)
 - [`ARCHITECTURE.md`](ARCHITECTURE.md)
 - [`GIT_WORKFLOW.md`](GIT_WORKFLOW.md)
 - [`DEPLOYMENT_STRATEGY.md`](DEPLOYMENT_STRATEGY.md)
