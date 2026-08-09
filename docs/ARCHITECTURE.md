@@ -9,7 +9,7 @@
 ```text
 src/app/                 App Router + shell + Auth pages (login / recovery)
 src/lib/supabase/        Clientes browser/server + refresh de sesión
-src/middleware.ts        Refresco de cookies Auth (protección de rutas: F2-04)
+src/proxy.ts             Refresco de cookies Auth (protección de rutas: F2-04)
 src/components/layout/   App shell con login/logout
 src/components/ui/       shadcn/ui
 supabase/                CLI, migraciones, config invite-only

@@ -22,7 +22,7 @@
 | Validación                   | Zod / validación server-side además de UI                        |
 | Secretos                     | `.env` local no versionado; `.env.example` sin valores secretos  |
 | Claves                       | `anon` en cliente; `service_role` nunca en browser               |
-| Rutas protegidas             | Middleware / server checks de sesión                             |
+| Rutas protegidas             | Proxy Next.js / server checks de sesión                          |
 | Datos ficticios              | Seeds y demos                                                    |
 | Pruebas negativas            | Cross-org denial obligatorio (Fase 3 gate)                       |
 

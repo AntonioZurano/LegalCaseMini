@@ -51,8 +51,8 @@ npx supabase start
 ## Código relevante
 
 ```text
-src/lib/supabase/     client, server, middleware, env
-src/middleware.ts      refresco de sesión (cookies)
+src/lib/supabase/     client, server, middleware helper, env
+src/proxy.ts           refresco de sesión (cookies; Next.js 16 proxy)
 src/app/login/         UI login
 src/app/forgot-password/
 src/app/auth/          actions, callback, update-password

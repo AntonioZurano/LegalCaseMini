@@ -4,7 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, hasSupabaseEnv } from "@/lib/supabase/env";
 
 /**
- * Refreshes the Auth session cookies. Route protection lands in F2-04.
+ * Refreshes the Auth session cookies (used by src/proxy.ts).
+ * Route protection lands in F2-04.
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
