@@ -37,9 +37,95 @@ npx supabase status -o env   # API_URL + ANON_KEY → .env.local
 
 ## Crear un usuario de prueba (hasta F2-05)
 
-Con signup deshabilitado, crea el usuario en **Studio** ([http://127.0.0.1:54323](http://127.0.0.1:54323) → Authentication → Users → Add user) con email/contraseña **ficticios**.
+Con signup deshabilitado, crea usuarios solo vía Admin (local) o Studio.  
+Usa **correo ficticio** y una **contraseña aleatoria** (no reutilices contraseñas de ejemplos públicos ni de brechas).
 
-Opcional: inserta la fila correspondiente en `public.profiles` (mismo `id` que `auth.users`) para F2-02+. El login Auth no exige profile todavía.
+### Opción A — desde el prompt (recomendado)
+
+En WSL, dentro del repo, con Supabase en marcha:
+
+```bash
+cd ~/proyectos/LegalCaseMini
+npm run supabase:status   # comprueba que está running
+```
+
+1. Genera una contraseña aleatoria y **guárdala** en tu gestor (no la commits ni la pegues en issues/PRs):
+
+```bash
+DEMO_PASSWORD="$(openssl rand -base64 24 | tr -d '/+=' | head -c 24)"
+echo "Guarda esta contraseña ahora: ${DEMO_PASSWORD}"
+```
+
+2. Crea el usuario (email ficticio, confirmado; signup público sigue desactivado):
+
+```bash
+eval "$(npx supabase status -o env)"
+
+curl -sS -X POST "${API_URL}/auth/v1/admin/users" \
+  -H "apikey: ${SERVICE_ROLE_KEY}" \
+  -H "Authorization: Bearer ${SERVICE_ROLE_KEY}" \
+  -H "Content-Type: application/json" \
+  -d "$(jq -n \
+    --arg email "demo.abogado@example.com" \
+    --arg password "${DEMO_PASSWORD}" \
+    '{email:$email, password:$password, email_confirm:true, user_metadata:{full_name:"Demo Abogado"}}')"
+```
+
+Si no tienes `jq`, equivalente con Python:
+
+```bash
+eval "$(npx supabase status -o env)"
+
+python3 - <<'PY' | curl -sS -X POST "${API_URL}/auth/v1/admin/users" \
+  -H "apikey: ${SERVICE_ROLE_KEY}" \
+  -H "Authorization: Bearer ${SERVICE_ROLE_KEY}" \
+  -H "Content-Type: application/json" \
+  -d @-
+import json, os
+print(json.dumps({
+  "email": "demo.abogado@example.com",
+  "password": os.environ["DEMO_PASSWORD"],
+  "email_confirm": True,
+  "user_metadata": {"full_name": "Demo Abogado"},
+}))
+PY
+```
+
+(Asegúrate de haber exportado `DEMO_PASSWORD` en la misma shell.)
+
+3. Login en http://localhost:3001/login:
+
+- correo: `demo.abogado@example.com`
+- contraseña: la que imprimió el paso 1 (la de tu gestor)
+
+Opcional — fila en `profiles` (mismo UUID que el `"id"` del JSON):
+
+```bash
+USER_ID="<pega-aqui-el-id-del-json>"
+
+docker exec -i supabase_db_LegalCaseMini psql -U postgres -c \
+  "insert into public.profiles (id, full_name) values ('${USER_ID}', 'Demo Abogado')
+   on conflict (id) do nothing;"
+```
+
+### Borrar un usuario demo local
+
+```bash
+eval "$(npx supabase status -o env)"
+USER_ID="<uuid-del-usuario>"
+
+curl -sS -X DELETE "${API_URL}/auth/v1/admin/users/${USER_ID}" \
+  -H "apikey: ${SERVICE_ROLE_KEY}" \
+  -H "Authorization: Bearer ${SERVICE_ROLE_KEY}"
+
+docker exec -i supabase_db_LegalCaseMini psql -U postgres -c \
+  "delete from public.profiles where id = '${USER_ID}';"
+```
+
+### Opción B — Studio
+
+Studio: [http://127.0.0.1:54323](http://127.0.0.1:54323) → Authentication → Users → Add user.  
+Genera la contraseña con `openssl rand...` (arriba); no uses contraseñas de ejemplo de documentación pública.
 
 Tras cambiar `config.toml` (p. ej. `enable_signup`):
 
