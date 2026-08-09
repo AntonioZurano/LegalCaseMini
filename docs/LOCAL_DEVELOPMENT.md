@@ -44,7 +44,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Debes ver el shell con avisos de demo y datos ficticios.
+El servidor de desarrollo escucha en el **puerto 3001** (`PORT` / `NEXT_PUBLIC_APP_URL` en `.env.local`, y `next dev --port 3001` en `package.json`).
+
+Abre [http://localhost:3001](http://localhost:3001). Debes ver el shell con avisos de demo y datos ficticios.
 
 ### Supabase local (Fase 2+)
 
@@ -59,6 +61,8 @@ npx supabase status -o env  # API_URL + ANON_KEY (JWT) para .env.local
 Variables típicas en `.env.local` (valores por defecto del CLI local):
 
 ```env
+PORT=3001
+NEXT_PUBLIC_APP_URL=http://localhost:3001
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY de `npx supabase status -o env`>
 ```
@@ -81,19 +85,19 @@ npx supabase db reset   # aplica migraciones + seed; destruye datos locales
 
 ## Scripts
 
-| Script                    | Descripción                           |
-| ------------------------- | ------------------------------------- |
-| `npm run dev`             | Servidor de desarrollo Next.js        |
-| `npm run build`           | Build de producción                   |
-| `npm run start`           | Servir el build (`build` previo)      |
-| `npm run lint`            | ESLint                                |
-| `npm run typecheck`       | TypeScript estricto                   |
-| `npm run format`          | Prettier (escribe)                    |
-| `npm run format:check`    | Prettier (solo comprueba)             |
-| `npm run validate`        | lint + typecheck + format:check       |
-| `npm run supabase:start`  | Arranca stack Supabase local (Docker) |
-| `npm run supabase:stop`   | Para stack Supabase local             |
-| `npm run supabase:status` | URLs y claves del entorno local       |
+| Script                    | Descripción                                      |
+| ------------------------- | ------------------------------------------------ |
+| `npm run dev`             | Servidor de desarrollo Next.js (**puerto 3001**) |
+| `npm run build`           | Build de producción                              |
+| `npm run start`           | Servir el build (`build` previo)                 |
+| `npm run lint`            | ESLint                                           |
+| `npm run typecheck`       | TypeScript estricto                              |
+| `npm run format`          | Prettier (escribe)                               |
+| `npm run format:check`    | Prettier (solo comprueba)                        |
+| `npm run validate`        | lint + typecheck + format:check                  |
+| `npm run supabase:start`  | Arranca stack Supabase local (Docker)            |
+| `npm run supabase:stop`   | Para stack Supabase local                        |
+| `npm run supabase:status` | URLs y claves del entorno local                  |
 
 Antes de abrir una PR:
 
@@ -166,11 +170,20 @@ AGENTS.md                Normas para agentes y colaboradores
 
 Error de engines o fallos raros de tooling: actualiza a Node 22+.
 
-### Puerto 3000 ocupado
+### Puerto por defecto (3001)
+
+El proyecto usa **3001** de forma estándar (`PORT=3001` en `.env.local`, `npm run dev` → `next dev --port 3001`).
+
+Si 3001 está ocupado, cambia el puerto en `.env.local` **y** en el script `dev` de `package.json`, y alinea `NEXT_PUBLIC_APP_URL` + redirects de Supabase (`supabase/config.toml`).
 
 ```bash
-npx next dev -p 3001
+# ejemplo puntual (no olvides actualizar .env.local / APP_URL)
+npx next dev -p 3002
 ```
+
+### Nombre del archivo de entorno
+
+Usa **`.env.local`** (convención Next.js). Un archivo llamado `.local.env` **no** se carga automáticamente.
 
 ### `npm ci` falla en CI pero no en local
 

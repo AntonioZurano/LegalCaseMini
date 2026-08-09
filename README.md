@@ -38,26 +38,26 @@ git clone https://github.com/AntonioZurano/LegalCaseMini.git
 cd LegalCaseMini
 git checkout development
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Guía completa (prerequisites, scripts, troubleshooting, implementado vs pendiente):  
-[`docs/LOCAL_DEVELOPMENT.md`](docs/LOCAL_DEVELOPMENT.md)
+Abre [http://localhost:3001](http://localhost:3001) (puerto configurado en `.env.local` / `package.json`).
 
 Plantilla de entorno: [`.env.example`](.env.example). Auth: [`docs/AUTH.md`](docs/AUTH.md).
 
 ### Scripts
 
-| Script                 | Descripción                     |
-| ---------------------- | ------------------------------- |
-| `npm run dev`          | Servidor de desarrollo          |
-| `npm run build`        | Build de producción             |
-| `npm run start`        | Servir build                    |
-| `npm run lint`         | ESLint                          |
-| `npm run typecheck`    | TypeScript estricto             |
-| `npm run format`       | Prettier (escribe)              |
-| `npm run format:check` | Prettier (comprueba)            |
-| `npm run validate`     | lint + typecheck + format:check |
+| Script                 | Descripción                              |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Servidor de desarrollo (puerto **3001**) |
+| `npm run build`        | Build de producción                      |
+| `npm run start`        | Servir build                             |
+| `npm run lint`         | ESLint                                   |
+| `npm run typecheck`    | TypeScript estricto                      |
+| `npm run format`       | Prettier (escribe)                       |
+| `npm run format:check` | Prettier (comprueba)                     |
+| `npm run validate`     | lint + typecheck + format:check          |
 
 CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — **no mergear si falla**.
 

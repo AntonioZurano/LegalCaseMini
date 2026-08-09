@@ -26,7 +26,7 @@ npm run supabase:start
 npx supabase status -o env   # API_URL + ANON_KEY → .env.local
 ```
 
-`NEXT_PUBLIC_APP_URL` debe coincidir con el origen usado en el navegador (p. ej. `http://localhost:3000`) para los redirects de recuperación.
+`NEXT_PUBLIC_APP_URL` debe coincidir con el origen del navegador. Por defecto local: **`http://localhost:3001`** (`PORT=3001` en `.env.local`).
 
 ## Flujo de recuperación (local)
 
