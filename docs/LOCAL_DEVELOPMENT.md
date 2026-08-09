@@ -1,7 +1,7 @@
 # Desarrollo local — LegalCase Mini
 
 Guía para clonar, instalar y arrancar el proyecto en local.  
-**Fase 1 — Foundation** completada; **Fase 2** añade Supabase local (desde F2-01).
+**Fase 1** (`v0.1.0`) y **Fase 2** (`0.2.0`: Supabase, Auth, seed) documentadas aquí.
 
 ## Requisitos
 
@@ -166,7 +166,7 @@ AGENTS.md                Normas para agentes y colaboradores
 - Ramas `main` / `development` + ruleset de protección
 - Release `v0.1.0` en `main` (Fase 1)
 
-### Implementado (Fase 2 — en curso)
+### Implementado (Fase 2 — `0.2.0`)
 
 - Supabase CLI como devDependency + `supabase init`
 - Scripts `supabase:start` / `stop` / `status`
@@ -179,15 +179,13 @@ AGENTS.md                Normas para agentes y colaboradores
 
 ### Pendiente (no afirmar como hecho)
 
-- Políticas RLS y pruebas cross-org (Fase 3)
+- Políticas RLS y pruebas cross-org (Fase 3, issues #35–#41)
 - Dominio de negocio (Fase 4+)
-- Release `v0.2.0` en `main` (orden humana)
-- RLS y roles (políticas)
+- Tag GitHub `v0.2.0` tras smoke en `main`
 - Clientes, expedientes, actuaciones, vencimientos
 - Dashboard de negocio
 - Vitest / Playwright
 - Despliegue demo en Vercel (Fase 7)
-- Release / tag `v0.2.0` (solo al cerrar Fase 2 con validación humana)
 
 ## Troubleshooting
 

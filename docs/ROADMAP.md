@@ -7,8 +7,8 @@ Versionado: [Semantic Versioning](https://semver.org/).
 | Versión  | Alcance previsto                            | Fase        | Notas                                                           |
 | -------- | ------------------------------------------- | ----------- | --------------------------------------------------------------- |
 | `v0.1.0` | Base técnica (Next.js, tooling, CI, shell)  | 1           | Tag en `main` publicado                                         |
-| `v0.2.0` | Supabase, PostgreSQL y autenticación        | 2           | Completada en `development`; tag solo tras PR a `main` ordenada |
-| `v0.3.0` | Seguridad y RLS (aislamiento multiempresa)  | 3           | Pendiente                                                       |
+| `v0.2.0` | Supabase, PostgreSQL y autenticación        | 2           | Contenido en PR de release a `main`; tag tras validación humana |
+| `v0.3.0` | Seguridad y RLS (aislamiento multiempresa)  | 3           | Issues creadas (#35–#41); implementación pendiente              |
 | `v0.4.0` | Clientes y expedientes                      | 4 (parcial) | Pendiente                                                       |
 | `v0.5.0` | Actuaciones y vencimientos                  | 4 (parcial) | Pendiente                                                       |
 | `v0.6.0` | Dashboard y UX / accesibilidad              | 5           | Pendiente                                                       |
