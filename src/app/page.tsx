@@ -9,15 +9,15 @@ export default function Home() {
     >
       <div className="max-w-2xl">
         <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-          Fase 1 · Foundation
+          Fase 2 · Supabase y Auth
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           LegalCase Mini
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
           Aplicación web de demostración para evidenciar arquitectura, seguridad
-          multiempresa y calidad técnica. La base (Next.js, TypeScript,
-          Tailwind, shadcn/ui y CI) está en marcha.
+          multiempresa y calidad técnica. Auth es invite-only (sin registro
+          público); el aislamiento RLS llega en Fase 3.
         </p>
       </div>
 
@@ -27,9 +27,19 @@ export default function Home() {
       >
         <p className="font-medium">Datos ficticios y alcance limitado</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-          <li>No hay autenticación ni módulos de negocio todavía.</li>
           <li>
-            Cualquier dato de demo futuro será ficticio (sin DNI, teléfonos ni
+            Login en{" "}
+            <a href="/login" className="underline-offset-4 hover:underline">
+              /login
+            </a>
+            ; dashboard protegido en{" "}
+            <a href="/dashboard" className="underline-offset-4 hover:underline">
+              /dashboard
+            </a>{" "}
+            (sin sesión → redirect).
+          </li>
+          <li>
+            Cualquier dato de demo será ficticio (sin DNI, teléfonos ni
             expedientes reales).
           </li>
           <li>

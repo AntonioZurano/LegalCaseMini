@@ -708,15 +708,15 @@ Cierre documental Fase 2.
 
 ### Criterios de aceptación
 
-- [ ] Docs revisadas; lo no hecho marcado.
+- [x] Docs revisadas; lo no hecho marcado.
 
 ### Pruebas previstas
 
-- [ ] Revisión humana.
+- [x] Revisión humana.
 
 ### Documentación
 
-- [ ] README + SECURITY parcial.
+- [x] README + SECURITY parcial.
 
 **Labels:** `phase-2`, `documentation`
 
@@ -724,7 +724,19 @@ Cierre documental Fase 2.
 
 # Milestone: Phase 3 — Security and RLS
 
-**OK humano requerido. Gate a Fase 4.**
+**OK humano concedido.** Issues en GitHub:
+
+| ID    | Issue | Título                                        |
+| ----- | ----: | --------------------------------------------- |
+| F3-01 |   #35 | Define authorization model                    |
+| F3-02 |   #36 | Enable RLS on tenant-owned tables             |
+| F3-03 |   #37 | Implement membership helper functions         |
+| F3-04 |   #38 | Add SELECT and INSERT policies                |
+| F3-05 |   #39 | Add UPDATE and DELETE policies                |
+| F3-06 |   #40 | Test cross-organization isolation             |
+| F3-07 |   #41 | Document security model and threat boundaries |
+
+**Gate a Fase 4:** F3-06.
 
 ## F3-01 — Define authorization model
 

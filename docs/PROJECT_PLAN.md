@@ -1,8 +1,10 @@
 # Plan de proyecto — LegalCase Mini
 
 > **Estado del documento:** planificación vigente.  
-> **Fase 1:** completada en `development` (pendiente release a `main` bajo orden humana).  
-> **Implementación de negocio:** no iniciada.  
+> **Fase 1:** completada; `v0.1.0` en `main`.  
+> **Fase 2:** completada (F2-01…F2-06); release `0.2.0` → `main` (tag `v0.2.0` tras validación humana).  
+> **Fase 3:** issues creadas en GitHub (#35–#41); RLS/políticas **no** implementadas.  
+> **Dominio:** no iniciado (gate F3-06).  
 > Norma de agentes: [`../AGENTS.md`](../AGENTS.md).
 
 Este plan divide la entrega en **siete fases** incrementales, verificables y trazables en GitHub.
@@ -37,8 +39,9 @@ flowchart LR
 
 ### Estado
 
-**Completada en `development`** (issues F1-01 … F1-08).  
-Release / tag `v0.1.0` en `main`: **no creado** hasta orden y validación humana.
+**Completada.** Issues F1-01 … F1-08. Tag `v0.1.0` en `main`.
+
+### Objetivo
 
 Crear una base moderna, reproducible y preparada para trabajo colaborativo público.
 
@@ -124,6 +127,12 @@ Documentados aquí; YAML funcional en issue `F1-06`:
 
 ## Fase 2 — Supabase, PostgreSQL y autenticación
 
+### Estado
+
+**Completada** (issues F2-01 … F2-06, #21–#26).  
+Versión de paquete / changelog `0.2.0` en este release a `main`.  
+Tag GitHub `v0.2.0`: **solo tras smoke humano** (agentes no crean el tag sin orden).
+
 ### Objetivo
 
 Crear la infraestructura de datos y autenticación reproducible.
@@ -167,11 +176,11 @@ Crear la infraestructura de datos y autenticación reproducible.
 
 ### Criterios de aceptación
 
-- [ ] Migraciones aplican desde cero.
-- [ ] Login/logout/recuperación funcionan con usuarios seed.
-- [ ] Rutas de dashboard exigen sesión.
-- [ ] No hay registro público habilitado (o está explícitamente deshabilitado y documentado).
-- [ ] `.env.example` actualizado.
+- [x] Migraciones aplican desde cero.
+- [x] Login/logout/recuperación funcionan con usuarios seed.
+- [x] Rutas de dashboard exigen sesión.
+- [x] No hay registro público habilitado (o está explícitamente deshabilitado y documentado).
+- [x] `.env.example` actualizado.
 
 ### Pruebas
 
@@ -197,6 +206,12 @@ Auth y esquema de membresía estables; seed con al menos dos organizaciones fict
 
 ## Fase 3 — Seguridad, autorización y RLS
 
+### Estado
+
+**Issues en GitHub (lote OK humano):** F3-01…F3-07 → [#35](https://github.com/AntonioZurano/LegalCaseMini/issues/35)–[#41](https://github.com/AntonioZurano/LegalCaseMini/issues/41).  
+Milestone: _Phase 3 — Security and RLS_.  
+Implementación y políticas RLS: **pendientes** (no afirmar como hechas).
+
 ### Objetivo
 
 Garantizar el aislamiento de datos entre despachos.
@@ -221,9 +236,17 @@ Garantizar el aislamiento de datos entre despachos.
 - Suite de pruebas de aislamiento.
 - Modelo de autorización documentado (matriz de permisos cerrada donde aún haya pendientes).
 
-### Issues propuestas
+### Issues
 
-`F3-01` … `F3-07`.
+| ID    | GitHub | Título                                        |
+| ----- | -----: | --------------------------------------------- |
+| F3-01 |    #35 | Define authorization model                    |
+| F3-02 |    #36 | Enable RLS on tenant-owned tables             |
+| F3-03 |    #37 | Implement membership helper functions         |
+| F3-04 |    #38 | Add SELECT and INSERT policies                |
+| F3-05 |    #39 | Add UPDATE and DELETE policies                |
+| F3-06 |    #40 | Test cross-organization isolation (gate)      |
+| F3-07 |    #41 | Document security model and threat boundaries |
 
 ### Dependencias
 
