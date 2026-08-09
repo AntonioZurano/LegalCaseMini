@@ -7,13 +7,13 @@
 
 ## Modelo
 
-| Capacidad            | Comportamiento                                               |
-| -------------------- | ------------------------------------------------------------ |
-| Login                | Email + contraseña (`/login`)                                |
-| Logout               | Server action desde el header                                |
-| Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password` |
+| Capacidad            | Comportamiento                                                        |
+| -------------------- | --------------------------------------------------------------------- |
+| Login                | Email + contraseña (`/login`)                                         |
+| Logout               | Server action desde el header                                         |
+| Recuperación         | `/forgot-password` → Mailpit local → `/auth/update-password`          |
 | Signup público       | **No** (`[auth] enable_signup = false`; email provider on para login) |
-| Creación de usuarios | Seed (F2-05) o Studio / Admin API (solo local/demo)          |
+| Creación de usuarios | Seed (F2-05) o Studio / Admin API (solo local/demo)                   |
 
 Solo se usa la clave **anon** en cliente y servidor Next.js. Nunca `service_role` en el browser.
 
