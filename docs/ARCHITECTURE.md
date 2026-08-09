@@ -1,8 +1,8 @@
 # Arquitectura — LegalCase Mini
 
 > **Estado:** arquitectura **parcialmente iniciada**.  
-> Implementado: scaffold, Supabase local, esquema base, Auth invite-only, dashboard protegido, seed (Fase 2).  
-> Pendiente: políticas RLS (Fase 3), dominio, despliegue demo.
+> Implementado: scaffold + Fase 2 Auth/seed (`0.2.0`).  
+> Pendiente: políticas RLS (Fase 3, #35–#41), dominio, despliegue demo.
 
 ## Implementado ahora
 
