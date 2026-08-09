@@ -5,25 +5,42 @@ Guía para clonar, instalar y arrancar el proyecto en local.
 
 ## Requisitos
 
-| Herramienta    | Versión / notas                            |
-| -------------- | ------------------------------------------ |
-| Node.js        | **22+** (`engines.node` en `package.json`) |
-| npm            | el incluido con Node 22                    |
-| Git            | 2.x                                        |
-| Docker Desktop | para `supabase start` (Fase 2+)            |
-| Supabase CLI   | vía `npm install` (devDependency)          |
-| Sistema        | Linux / macOS / WSL2                       |
+| Herramienta    | Versión / notas                                       |
+| -------------- | ----------------------------------------------------- |
+| Node.js        | **22.x** (ver `.nvmrc` / `engines` en `package.json`) |
+| npm            | el incluido con Node 22                               |
+| Git            | 2.x                                                   |
+| Docker Desktop | para `supabase start` (Fase 2+)                       |
+| Supabase CLI   | vía `npm install` (devDependency)                     |
+| Sistema        | Linux / macOS / WSL2                                  |
 
 Comprobar:
 
 ```bash
-node -v   # debe ser v22.x o superior
+node -v   # debe ser v22.x (p. ej. v22.23.2)
 npm -v
 git -v
 docker -v # requerido para Supabase local
 ```
 
-Si tienes Node 20 u otra versión inferior, usa un version manager (`nvm`, `fnm`, `asdf`) e instala Node 22.
+### Activar Node 22 (obligatorio)
+
+El repo fija la major **22** en `.nvmrc` / `.node-version` y `package.json` → `engines.node: ">=22.0.0 <23"`.  
+`.npmrc` tiene `engine-strict=true`: `npm install` / `npm ci` **fallan** si no usas Node 22.
+
+Con **nvm** (recomendado en WSL):
+
+```bash
+cd ~/proyectos/LegalCaseMini
+nvm install    # lee .nvmrc → instala/usa la última 22.x estable disponible
+nvm use        # activa la versión del .nvmrc en esta shell
+nvm alias default 22   # opcional: default global de nvm
+node -v        # debe mostrar v22.x
+```
+
+Con **fnm** / **asdf**: respetan `.node-version` / `.nvmrc` al entrar en el directorio (si están configurados).
+
+Si tienes Node 20 u otra major, no uses el Node del sistema: cambia con el version manager de arriba.
 
 ### WSL2 + Docker
 
@@ -166,9 +183,17 @@ AGENTS.md                Normas para agentes y colaboradores
 
 ## Troubleshooting
 
-### `engine` / Node version
+### `engine` / Node version / `EBADENGINE`
 
-Error de engines o fallos raros de tooling: actualiza a Node 22+.
+El proyecto **exige Node 22.x**. Si ves `EBADENGINE` o `engine-strict`:
+
+```bash
+cd ~/proyectos/LegalCaseMini
+nvm install && nvm use
+node -v   # v22.x
+```
+
+Cierra y reabre la terminal (o Cursor) para que `npm run dev` use el Node nuevo. CI ya corre en Node 22.
 
 ### Puerto por defecto (3001)
 

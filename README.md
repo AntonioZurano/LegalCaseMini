@@ -31,7 +31,7 @@ Servir como evidencia profesional en GitHub de conocimientos en:
 
 ## Arranque rápido
 
-Requisitos: **Node.js 22+** y npm.
+Requisitos: **Node.js 22.x** (ver `.nvmrc`) y npm.
 
 ```bash
 git clone https://github.com/AntonioZurano/LegalCaseMini.git
