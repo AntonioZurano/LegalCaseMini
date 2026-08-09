@@ -708,15 +708,15 @@ Cierre documental Fase 2.
 
 ### Criterios de aceptación
 
-- [ ] Docs revisadas; lo no hecho marcado.
+- [x] Docs revisadas; lo no hecho marcado.
 
 ### Pruebas previstas
 
-- [ ] Revisión humana.
+- [x] Revisión humana.
 
 ### Documentación
 
-- [ ] README + SECURITY parcial.
+- [x] README + SECURITY parcial.
 
 **Labels:** `phase-2`, `documentation`
 

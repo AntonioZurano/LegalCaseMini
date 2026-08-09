@@ -1,8 +1,17 @@
 # Autenticación — LegalCase Mini
 
-> **Estado (F2-05):** Auth + dashboard protegido + **seed local ≥2 orgs**.  
+> **Estado (F2-06):** Auth + dashboard + seed + **docs Auth/env cerradas**.  
 > **Registro público:** deshabilitado (invite-only / seed).  
-> **RLS / roles:** Fase 3.
+> **RLS con políticas / aislamiento cross-org:** **no implementado** (Fase 3).
+
+## Checklist F2-06
+
+- [x] Invite-only documentado (`enable_signup` global off; email provider on para login).
+- [x] Variables `.env.example`: `anon` vs `service_role` separados.
+- [x] Seed y credenciales ficticias documentadas (solo local).
+- [x] Rutas protegidas documentadas.
+- [x] README / SECURITY dejan claro que **RLS políticas ≠ hechas**.
+- [x] `service_role` nunca en cliente.
 
 ## Modelo
 
@@ -20,6 +29,13 @@ Solo se usa la clave **anon** en cliente y servidor Next.js. Nunca `service_role
 ## Variables de entorno
 
 Ver [`.env.example`](../.env.example).
+
+| Variable                        | Pública | Uso                                             |
+| ------------------------------- | ------: | ----------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      |      Sí | API Supabase                                    |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` |      Sí | JWT anon (RLS aplica)                           |
+| `NEXT_PUBLIC_APP_URL`           |      Sí | Origen para redirects de recuperación           |
+| `SUPABASE_SERVICE_ROLE_KEY`     |      No | Opcional/local scripts; **nunca** en el browser |
 
 ```bash
 npm run supabase:start
@@ -178,6 +194,6 @@ supabase/config.toml   enable_signup = false (global); email provider on
 
 ## Fuera de alcance aquí
 
-- Docs Auth finales / checklist (F2-06).
 - Políticas RLS / roles (Fase 3).
 - OAuth social.
+- Release `v0.2.0` (orden humana).
